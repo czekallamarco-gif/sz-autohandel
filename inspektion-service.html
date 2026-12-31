@@ -6,9 +6,19 @@
   <title>Inspektion, Service und Reparatur | SZ-Autohandel GbR</title>
   <meta name="description" content="Inspektion, Service und Reparatur bei SZ-Autohandel in Gehrde: Wartung, Reifenservice und Reparaturen. Schwerpunkt BMW, weitere Marken auf Anfrage.">
   <link rel="canonical" href="https://sz-autohandel.de/inspektion-service.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="SZ-Autohandel GbR">
+  <meta property="og:title" content="Inspektion, Service und Reparatur | SZ-Autohandel GbR">
+  <meta property="og:description" content="Inspektion, Service und Reparatur bei SZ-Autohandel in Gehrde: Wartung, Reifenservice und Reparaturen. Schwerpunkt BMW, weitere Marken auf Anfrage.">
+  <meta property="og:url" content="https://sz-autohandel.de/inspektion-service.html">
+  <meta property="og:image" content="https://sz-autohandel.de/assets/vorschau.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D7141A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23fff'%3ESZ%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/stil.css">
+  <link rel="stylesheet" href="assets/stil.css?v=5">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
@@ -16,11 +26,13 @@
 <!-- ═══ KOPFLEISTE (auf allen Seiten gleich) ═══ -->
 <header class="kopf">
   <div class="innen kopf-innen">
-    <nav aria-label="Hauptmenü" style="display:contents">
-      <ul class="menue" id="menue">
+    <nav class="menue" id="menue" aria-label="Hauptmenü">
+      <ul class="menue-links">
         <li><a href="steuerkettenwechsel.html">Steuerkettenservice</a></li>
         <li><a href="einlasskanal-reinigung.html">Einlasskanalreinigung</a></li>
         <li><a href="zahnriemenwechsel.html">Zahnriemenwechsel</a></li>
+      </ul>
+      <ul class="menue-rechts">
         <li><a href="inspektion-service.html" aria-current="page">Inspektion</a></li>
         <li><a href="gebrauchtwagen.html">Gebrauchtwagen</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
@@ -47,49 +59,57 @@
       <p class="fliess">Unser Schwerpunkt ist BMW. Weitere Marken und Modelle sind auf Anfrage möglich.</p>
     </div>
 
-    <div class="dreier">
-      <div class="variante">
-        <h3>Wartung und Inspektion</h3>
-        <p>Regelmäßige Wartung für Ihr Fahrzeug.</p>
-        <ul class="haken-liste">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Inspektion</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Ölwechsel mit Ölfilter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Luft-, Innenraum- und Kraftstofffilter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Bremsflüssigkeit und Kühlmittel</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fehlerspeicherabfrage</li>
+    <nav class="sprungleiste" aria-label="Bereiche auf dieser Seite">
+      <a href="#wartung">Wartung und Inspektion</a>
+      <a href="#reifen">Reifenservice</a>
+      <a href="#reparaturen">Reparaturen</a>
+    </nav>
+
+    <div class="faecher">
+      <article class="fach" id="wartung">
+        <div class="fach-kopf dunkel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2.5h6V4M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+          <h2>Wartung und Inspektion</h2>
+          <p>Regelmäßige Wartung, damit Ihr Fahrzeug zuverlässig bleibt.</p>
+        </div>
+        <ul class="fach-punkte">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Inspektion</strong><small>Durchsicht und Wartung nach Kilometerstand und Alter des Fahrzeugs</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Ölwechsel</strong><small>Motoröl und Ölfilter</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Filter</strong><small>Luftfilter, Innenraumfilter und Kraftstofffilter</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Bremsflüssigkeit</strong><small>Wechsel der Bremsflüssigkeit</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Kühlmittel</strong><small>Prüfen und Austausch des Kühlmittels</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Fehlerspeicherabfrage</strong><small>Auslesen der Steuergeräte</small></span></li>
         </ul>
-      </div>
-      <div class="variante">
-        <h3>Reifenservice</h3>
-        <p>Rund um Räder und Reifen.</p>
-        <ul class="haken-liste">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Räderwechsel im Frühjahr und Herbst</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Reifenmontage</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Auswuchten</li>
+      </article>
+      <article class="fach" id="reifen">
+        <div class="fach-kopf dunkel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg>
+          <h2>Reifenservice</h2>
+          <p>Alles rund um Räder und Reifen.</p>
+        </div>
+        <ul class="fach-punkte">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Räderwechsel</strong><small>Sommer- und Winterräder im Frühjahr und Herbst</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Reifenmontage</strong><small>Neue Reifen auf Ihre Felgen aufziehen</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Auswuchten</strong><small>Für ruhigen Lauf ohne Vibrationen</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Reifenkontrolle</strong><small>Profiltiefe, Luftdruck und Zustand</small></span></li>
         </ul>
-      </div>
-      <div class="variante">
-        <h3>Reparaturen</h3>
-        <p>Wir finden die Ursache und beheben sie.</p>
-        <ul class="haken-liste">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Bremsen</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fahrwerk und Lenkung</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Motor und Antrieb</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fehlersuche bei Warnleuchten</li>
+      </article>
+      <article class="fach" id="reparaturen">
+        <div class="fach-kopf dunkel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L3 18l3 3 6.5-6.5a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.2-.6-.6-2.2z"/></svg>
+          <h2>Reparaturen</h2>
+          <p>Wir finden die Ursache und beheben sie.</p>
+        </div>
+        <ul class="fach-punkte">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Bremsen</strong><small>Bremsbeläge, Bremsscheiben und Bremsflüssigkeit</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Fahrwerk und Lenkung</strong><small>Zum Beispiel Stoßdämpfer, Federn und Querlenker</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Motor und Antrieb</strong><small>Zum Beispiel Steuerkette, Zahnriemen und Einlasskanäle</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Fehlersuche</strong><small>Bei Warnleuchten und Fehlermeldungen</small></span></li>
         </ul>
-      </div>
+      </article>
     </div>
 
-    <div class="sparte-fuss">
-      <div>
-        <h3>Was steht bei Ihrem Fahrzeug an?</h3>
-        <p>Schreiben Sie uns Fahrzeugmodell, Baujahr, Kilometerstand und Ihr Anliegen. Wir erstellen Ihnen gern ein unverbindliches Angebot. Weitere Leistungen auf Anfrage, Termine nach Vereinbarung.</p>
-      </div>
-      <div class="sparte-aktionen">
-        <a class="knopf knopf-schwarz" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage%20zu%20Inspektion%2C%20Service%20oder%20Reparatur.%0AFahrzeug%3A%20%0ABaujahr%3A%20%0AKilometerstand%3A%20%0AAnliegen%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
-        <a class="knopf knopf-linie" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
-      </div>
-    </div>
+    <p class="kacheln-notiz">Ihr Anliegen ist nicht dabei? Weitere Leistungen sind auf Anfrage möglich.</p>
   </div>
 </section>
 
@@ -99,11 +119,11 @@
   <div class="innen kontakt-raster">
     <div class="kontakt-text">
       <h2>Kontakt und Termin&shy;vereinbarung</h2>
-      <p>Für individuelle Angebote oder Fragen können Sie uns jederzeit kontaktieren. Fragen Sie unverbindlich an und vereinbaren Sie einen Termin.</p>
+      <p>Was steht bei Ihrem Fahrzeug an? Schreiben Sie uns Fahrzeugmodell, Baujahr, Kilometerstand und Ihr Anliegen. Wir erstellen Ihnen gern ein unverbindliches Angebot.</p>
 
       <div class="kontakt-aktionen">
         <a class="knopf knopf-rot" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
-        <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage%20zu%20Inspektion%2C%20Service%20oder%20Reparatur." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp schreiben</a>
+        <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage%20zu%20Inspektion%2C%20Service%20oder%20Reparatur.%0AFahrzeug%3A%20%0ABaujahr%3A%20%0AKilometerstand%3A%20%0AAnliegen%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp schreiben</a>
       </div>
 
       <dl class="kontakt-daten">
@@ -122,7 +142,7 @@
         <label for="f-thema">Worum geht es?</label>
         <select id="f-thema">
           <option>Steuerkettenwechsel</option>
-          <option>Einlasskanal-Reinigung</option>
+          <option>Einlasskanalreinigung</option>
           <option>Zahnriemenwechsel (VW, Audi, SEAT, Skoda)</option>
           <option>Inspektion, Service, Reparatur</option>
           <option>Gebrauchtwagen kaufen</option>
@@ -144,7 +164,7 @@
       </div>
       <div class="feld">
         <label for="f-text">Ihr Anliegen <small>(optional)</small></label>
-        <textarea id="f-text" name="text" placeholder="z. B. Rasseln beim Kaltstart, Terminwunsch"></textarea>
+        <textarea id="f-text" name="text" placeholder="z. B. Inspektion fällig, Bremsen quietschen, Terminwunsch"></textarea>
       </div>
       <button class="knopf knopf-rot" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Anfrage in WhatsApp öffnen</button>
       <p class="formular-recht">Gesendet wird erst, wenn Sie in WhatsApp auf Senden tippen. Auf dieser Website wird nichts gespeichert.</p>
@@ -188,8 +208,8 @@
   <a href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp</a>
 </div>
 
-<script src="config.js"></script>
-<script src="assets/seite.js"></script>
+<script src="config.js?v=5"></script>
+<script src="assets/seite.js?v=5"></script>
 
 </body>
 </html>
