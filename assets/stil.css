@@ -101,13 +101,15 @@ h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
 .kopf-innen { position: relative; height: var(--kopf); display: flex; align-items: center; }
 .kopf-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .kopf-logo img { height: 68px; width: auto; }
-.menue { display: flex; align-items: center; gap: 2rem; width: 100%; }
+.menue { display: flex; align-items: center; gap: 1.25rem; width: 100%; }
 .menue li:nth-child(3) { margin-right: auto; }
 .menue a:not(.knopf) {
   display: block;
   padding: 0.5rem 0;
+  font-size: 1rem;
   font-weight: 700;
-  font-stretch: 110%;
+  font-stretch: 100%;
+  white-space: nowrap;
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
@@ -666,7 +668,7 @@ h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
 /* ════ Anpassung an die Bildschirmgröße ════ */
 
 /* Menü klappt zusammen, sobald es neben dem Logo eng wird */
-@media (max-width: 1180px) {
+@media (max-width: 1259px) {
   :root { --kopf: 72px; }
   .kopf-logo img { height: 54px; }
   .menue-knopf { display: block; }
@@ -829,7 +831,7 @@ h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
 }
 .kachel-fuss svg { flex: none; width: 20px; height: 20px; }
 .kachel:hover .kachel-fuss, .kachel:focus-visible .kachel-fuss { background: var(--rot); }
-.kachel-haupt { color: var(--weiss); background: var(--schwarz); }
+.kachel-haupt { grid-column: 1 / -1; color: var(--weiss); background: var(--schwarz); }
 .kachel-haupt p { color: var(--hellgrau); }
 .kachel-haupt .kachel-fuss { background: var(--rot); }
 .kachel-haupt:hover .kachel-fuss, .kachel-haupt:focus-visible .kachel-fuss { color: var(--schwarz); background: var(--weiss); }
@@ -910,6 +912,13 @@ h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
 .recht a { text-underline-offset: 0.25em; text-decoration-thickness: 2px; text-decoration-color: var(--rot); }
 .recht a:hover { color: var(--rot); }
 .recht .stand { margin-top: 3rem; color: var(--grau); font-size: 0.95rem; }
+
+/* Drei Kästen nebeneinander (Inspektion, Service, Reparatur) */
+.dreier { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.dreier .variante > p { margin: 0.45rem 0 1rem; color: var(--grau); }
+@media (max-width: 1000px) {
+  .dreier { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+}
 
 @media (min-width: 901px) {
   .start-seite .start-text h1 { font-size: clamp(2rem, calc(5.7vw - 20px), 3.45rem); }

@@ -5,7 +5,7 @@ Website von SZ-Autohandel GbR: https://sz-autohandel.de
 ## Seiten
 
 - `index.html` – Startseite mit den Leistungen als Kacheln
-- `steuerkettenwechsel.html`, `einlasskanal-reinigung.html`, `zahnriemenwechsel.html` – je eine Leistung
+- `steuerkettenwechsel.html`, `einlasskanal-reinigung.html`, `zahnriemenwechsel.html`, `inspektion-service.html` – je eine Leistung, unten jeweils das Anfrageformular
 - `gebrauchtwagen.html` – Inserate und Ankauf-Formular
 - `kontakt.html`, `impressum.html`, `datenschutz.html`
 - `admin.html` – Dashboard: Fahrzeuge inserieren und Ankauf-Anfragen ansehen (https://sz-autohandel.de/admin.html)

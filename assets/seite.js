@@ -46,8 +46,8 @@ document.querySelectorAll('input[data-ez]').forEach(ezFeldEinrichten);
   var formular = document.getElementById('formular');
   if (!formular) return;
   var thema = document.getElementById('f-thema');
-  // Thema aus der Adresse vorbelegen, z. B. kontakt.html?thema=Zahnriemenwechsel
-  var gewuenscht = new URLSearchParams(location.search).get('thema');
+  // Thema vorbelegen: aus der Adresse (kontakt.html?thema=Zahnriemenwechsel) oder passend zur Seite (data-thema)
+  var gewuenscht = new URLSearchParams(location.search).get('thema') || formular.getAttribute('data-thema');
   if (gewuenscht) {
     Array.prototype.forEach.call(thema.options, function (o) {
       if (o.text.toLowerCase().indexOf(gewuenscht.toLowerCase()) === 0) thema.value = o.value;
