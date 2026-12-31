@@ -14,7 +14,7 @@ Website von SZ-Autohandel GbR: https://sz-autohandel.de
 
 Kopfleiste und Fußzeile stehen in jeder Seite gleich. Wer dort etwas ändert, ändert es in allen Seiten.
 
-Gestaltung und Skripte sind mit einer Versionsnummer eingebunden (`assets/stil.css?v=5`). Nach einer Änderung an `stil.css` oder einem Skript die Zahl hinter `?v=` in allen Seiten um eins erhöhen. Sonst zeigen Browser noch eine Weile die alte Fassung.
+Gestaltung und Skripte sind mit einer Versionsnummer eingebunden (`assets/stil.css?v=6`). Nach einer Änderung an `stil.css` oder einem Skript die Zahl hinter `?v=` in allen Seiten um eins erhöhen. Sonst zeigen Browser noch eine Weile die alte Fassung.
 
 ## Weitere Dateien
 

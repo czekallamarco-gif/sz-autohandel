@@ -945,7 +945,7 @@ h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
 .fach-kopf svg { width: 44px; height: 44px; margin-bottom: 1rem; }
 .fach-kopf h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
 .fach-kopf p { margin-top: 0.75rem; color: var(--hellgrau); }
-.fach-punkte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; overflow: hidden; }
+.fach-punkte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
 .fach-punkte li {
   display: flex;
   align-items: flex-start;
@@ -955,6 +955,12 @@ h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
   border-bottom: 1px solid var(--linie);
 }
 .fach-punkte li:nth-child(odd) { border-right: 1px solid var(--linie); }
+.fach-punkte li:last-child:nth-child(odd), .fach-punkte .fach-notiz { grid-column: 1 / -1; border-right: 0; }
+.fach-punkte .fach-notiz { display: block; color: var(--grau); }
+.fach-quadrat { flex: none; width: 10px; height: 10px; margin: 0.5rem 6px 0; background: var(--rot); }
+.fach-text { align-self: center; max-width: 48rem; padding: clamp(1.25rem, 3vw, 2.25rem); }
+.fach-text p + p { margin-top: 0.9rem; }
+.fach-text .zusatz { font-weight: 700; }
 .fach-punkte svg { flex: none; width: 22px; height: 22px; margin-top: 0.1rem; color: var(--rot); }
 .fach-punkte span { min-width: 0; }
 .fach-punkte strong { display: block; font-size: 1.0625rem; }
