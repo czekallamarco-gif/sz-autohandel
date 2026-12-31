@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BMW-Steuerkettenwechsel im Raum Osnabrück | SZ-Autohandel GbR</title>
-  <meta name="description" content="Steuerkettenwechsel für die BMW-Dieselmotoren N47, N57, B47 und B57 im Raum Osnabrück. Komplettpreise ab 1.400 € inklusive MwSt., 12 Monate Gewährleistung.">
+  <meta name="description" content="Steuerkettenwechsel für die BMW-Dieselmotoren N47, N57, B47 und B57 im Raum Osnabrück, Komplettpreise ab 1.400 € inklusive MwSt. Außerdem Einlasskanal-Reinigung für BMW-Diesel und Zahnriemenwechsel für VW, Audi, SEAT und Skoda.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D7141A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23fff'%3ESZ%3C/text%3E%3C/svg%3E">
 
   <script type="application/ld+json">
@@ -12,7 +12,7 @@
     "@context": "https://schema.org",
     "@type": "AutoRepair",
     "name": "SZ-Autohandel GbR",
-    "description": "Steuerkettenwechsel für die BMW-Dieselmotoren N47, N57, B47 und B57",
+    "description": "Steuerkettenwechsel und Einlasskanal-Reinigung für BMW-Dieselmotoren, Zahnriemenwechsel für VW, Audi, SEAT und Skoda",
     "telephone": "+491716416249",
     "areaServed": "Osnabrück"
   }
@@ -248,7 +248,7 @@
     }
     .anzeichen-text { grid-area: text; }
     .schau { grid-area: foto; min-width: 0; border: 2px solid var(--schwarz); background: var(--weiss); }
-    .schau-reiter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--schwarz); }
+    .schau-reiter { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 2px solid var(--schwarz); }
     .schau-reiter button {
       min-height: 52px;
       padding: 0.5rem 0.3rem;
@@ -277,29 +277,40 @@
     .schau-spur::-webkit-scrollbar { display: none; }
     .schau-spur:focus-visible { outline-offset: -3px; }
     .schau-bild { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
-    .schau-medium { position: relative; aspect-ratio: 4 / 5; background: var(--schwarz); }
-    .schau-medium img, .schau-medium video { width: 100%; height: 100%; object-fit: cover; }
-    .schau-play {
+    .schau-medium { position: relative; aspect-ratio: 4 / 5; min-height: 0; overflow: hidden; background: var(--schwarz); }
+    /* Bild und Video füllen den Rahmen, ohne seine Höhe zu verändern */
+    .schau-medium img, .schau-medium video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Startknopf und Pfeile: gleiche Gestaltung, alle auf einer Linie in der Bildmitte */
+    .schau-play, .schau-pfeil {
       position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-      display: inline-flex;
+      top: 50%;
+      display: flex;
       align-items: center;
-      gap: 0.6rem;
-      min-height: 58px;
-      padding: 0.7rem 1.25rem;
-      font: inherit;
-      font-weight: 700;
-      font-stretch: 110%;
-      white-space: nowrap;
-      color: var(--weiss);
-      background: var(--rot);
-      border: 2px solid var(--weiss);
+      justify-content: center;
+      color: var(--schwarz);
+      background: var(--weiss);
+      border: 2px solid var(--schwarz);
       cursor: pointer;
+      transition: background-color 0.12s, color 0.12s;
     }
-    .schau-play:hover { background: var(--schwarz); }
-    .schau-play:focus-visible { outline-color: var(--weiss); }
-    .schau-play svg { width: 18px; height: 18px; }
+    .schau-play:hover, .schau-pfeil:hover { background: var(--schwarz); color: var(--weiss); border-color: var(--weiss); }
+    .schau-play:focus-visible, .schau-pfeil:focus-visible { outline-offset: 3px; outline-color: var(--weiss); }
+    .schau-play { left: 50%; width: 76px; height: 76px; transform: translate(-50%, -50%); }
+    .schau-play svg { width: 30px; height: 30px; margin-left: 5px; }
+    .schau-ueber { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 4 / 5; pointer-events: none; }
+    .schau-pfeil { pointer-events: auto; width: 48px; height: 48px; transform: translateY(-50%); }
+    .schau-pfeil svg { width: 22px; height: 22px; }
+    .schau-zurueck { left: 0.75rem; }
+    .schau-weiter { right: 0.75rem; }
+    .schau-zaehler {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--weiss);
+      background: var(--schwarz);
+    }
     .schau-text {
       flex: 1;
       display: flex;
@@ -312,26 +323,6 @@
     }
     .schau-text strong { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
     .schau-text .knopf { min-height: 46px; padding: 0.5rem 1.1rem; margin-top: auto; }
-    .schau-ueber { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 4 / 5; pointer-events: none; }
-    .schau-pfeil {
-      pointer-events: auto;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 50px; height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--schwarz);
-      background: var(--weiss);
-      border: 2px solid var(--schwarz);
-      cursor: pointer;
-    }
-    .schau-pfeil svg { width: 24px; height: 24px; }
-    .schau-zurueck { left: 0; border-left: 0; }
-    .schau-weiter { right: 0; border-right: 0; color: var(--weiss); background: var(--rot); border-color: var(--weiss); }
-    .schau-pfeil:hover { background: var(--schwarz); color: var(--weiss); }
-    .schau-pfeil:focus-visible { outline-offset: -5px; outline-color: var(--weiss); }
     .anzeichen-folge h3 { font-size: 1.2rem; margin-bottom: 1.1rem; }
     .anzeichen-folge { grid-area: liste; }
     .anzeichen-text p { margin-top: 1.25rem; max-width: 54ch; font-size: 1.125rem; }
@@ -480,6 +471,59 @@
     .motor dt { font-weight: 700; }
     .motor dd { color: var(--hellgrau); }
 
+    /* ── Weitere Sparten: Einlasskanäle und Zahnriemen ── */
+    .sparte-hell { background: var(--hell); }
+    .sparte-kopf { max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+    .sparte-kopf .gross { margin-top: 1.25rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; line-height: 1.4; }
+    .sparte-kopf .fliess { margin-top: 1rem; font-size: 1.125rem; color: var(--grau); }
+    .sparte-raster {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+    .sparte-raster h3, .sparte-grund h3 { font-size: 1.2rem; margin-bottom: 1.1rem; }
+    .punkt-liste li, .haken-liste li {
+      display: flex;
+      gap: 0.9rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--linie);
+      line-height: 1.4;
+    }
+    .punkt-liste li:last-child, .haken-liste li:last-child { border-bottom: 1px solid var(--linie); }
+    .punkt-liste li { align-items: baseline; font-weight: 600; }
+    .punkt-liste li::before { content: ''; flex: none; width: 0.6rem; height: 0.6rem; background: var(--rot); }
+    .haken-liste li { align-items: flex-start; }
+    .haken-liste svg { flex: none; width: 22px; height: 22px; margin-top: 0.05rem; color: var(--rot); }
+    .geeignet { margin-top: 2rem; }
+    .motor-marken { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .motor-marken li { padding: 0.3rem 0.75rem; font-weight: 700; border: 2px solid var(--schwarz); }
+    .motor-marken span { font-weight: 400; }
+    .geeignet p { margin-top: 0.9rem; color: var(--grau); }
+    .variante { background: var(--weiss); border: 2px solid var(--schwarz); padding: 1.4rem 1.5rem 1.5rem; }
+    .variante .haken-liste li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sparte-grund { margin-top: clamp(2rem, 4vw, 3rem); max-width: 46rem; }
+    .sparte-grund p + p { margin-top: 0.9rem; }
+    .sparte-grund .zusatz { font-weight: 700; }
+    .sparte-fuss {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2.5rem;
+      margin-top: clamp(2rem, 4vw, 3.25rem);
+      padding: 1.5rem;
+      background: var(--weiss);
+      border: 2px solid var(--schwarz);
+    }
+    .sparte-fuss > div:first-child { flex: 1 1 24rem; }
+    .sparte-fuss h3 { font-size: 1.25rem; }
+    .sparte-fuss p { margin-top: 0.5rem; max-width: 56ch; color: var(--grau); }
+    .sparte-aktionen { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .start-auch { margin-top: 1.75rem; max-width: 52ch; }
+    .start-auch a { font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; text-decoration-color: var(--rot); }
+    .start-auch a:hover { text-decoration-thickness: 4px; }
+
     /* ── Gebrauchtwagen ── */
     .inserate-status { max-width: 52ch; font-size: 1.125rem; color: var(--grau); }
     .inserate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
@@ -582,7 +626,7 @@
     .feld { margin-bottom: 1.1rem; }
     .feld label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
     .feld label small { font-size: inherit; font-weight: 400; color: var(--grau); }
-    .feld input, .feld textarea {
+    .feld input, .feld textarea, .feld select {
       width: 100%;
       padding: 0.75rem 0.9rem;
       font: inherit;
@@ -619,13 +663,14 @@
     @media (max-width: 1100px) {
       .motoren { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .leistung-raster, .kontakt-raster, .teile-raster { grid-template-columns: minmax(0, 1fr); }
+      .sparte-raster { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .inserate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .anzeichen-raster { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "foto" "liste"; grid-template-rows: auto; }
       .foto, .schau { max-width: 520px; }
     }
 
     /* ── Handy und schmale Fenster ── */
-    @media (max-width: 1040px) {
+    @media (max-width: 1120px) {
       :root { --kopf: 72px; }
       .fuss { padding-bottom: calc(2.5rem + 60px); }
       .kopf-logo img { height: 54px; }
@@ -682,7 +727,7 @@
     }
 
     @media (max-width: 640px) {
-      .start-aktionen .knopf, .kontakt-aktionen .knopf, .schaden .knopf, .alle-inserate .knopf, .anzeichen-folge .knopf { width: 100%; }
+      .start-aktionen .knopf, .kontakt-aktionen .knopf, .schaden .knopf, .alle-inserate .knopf, .anzeichen-folge .knopf, .sparte-aktionen, .sparte-aktionen .knopf { width: 100%; }
       .inserate { grid-template-columns: minmax(0, 1fr); }
       .auftrag-preise { grid-template-columns: minmax(0, 1fr); }
       .auftrag-preise > div + div { border-left: 0; border-top: 2px solid var(--weiss); }
@@ -712,9 +757,9 @@
   <div class="innen kopf-innen">
     <nav aria-label="Hauptmenü" style="display:contents">
       <ul class="menue" id="menue">
-        <li><a href="#anzeichen">Anzeichen</a></li>
-        <li><a href="#leistung">Preise</a></li>
-        <li><a href="#modelle">Modelle</a></li>
+        <li><a href="#anzeichen">Steuerkette</a></li>
+        <li><a href="#einlasskanaele">Einlasskanäle</a></li>
+        <li><a href="#zahnriemen">Zahnriemen</a></li>
         <li><a href="#gebrauchtwagen">Fahrzeuge</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a class="knopf knopf-rot" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a></li>
@@ -748,6 +793,7 @@
         </a>
         <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Steuerkettenwechsel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
       </div>
+      <p class="start-auch">Außerdem bei uns: <a href="#einlasskanaele">Einlasskanal-Reinigung für BMW-Diesel</a> und <a href="#zahnriemen">Zahnriemenwechsel für VW, Audi, SEAT und Skoda</a>.</p>
     </div>
     <aside class="preisschild dunkel" aria-labelledby="preisschild-titel">
       <h2 id="preisschild-titel">Komplettpreise</h2>
@@ -775,22 +821,22 @@
   <div class="innen anzeichen-raster">
     <div class="anzeichen-text">
       <h2>Typische Anzeichen einer verschlissenen Steuerkette</h2>
-      <p>Eine Steuerkette längt sich mit der Zeit und kann dann zu Motorproblemen führen. Drei Aufnahmen aus unserer Werkstatt zeigen das: Erst hört man das Rasseln, dann sieht man die lose Kette im Motor, am Ende hängt die alte Kette sichtbar länger neben der neuen.</p>
+      <p>Eine Steuerkette längt sich mit der Zeit und kann dann zu Motorproblemen führen. Aufnahmen aus unserer Werkstatt zeigen das: Erst hört man das Rasseln, dann sieht man die lose Kette im Motor und wie viel länger sie neben einer neuen hängt.</p>
     </div>
     <!-- Bildfolge: zwei Videos und ein Foto. Die Dateien liegen im Ordner assets. -->
     <div class="schau" id="schau">
+      <!-- Reiter: data-ziel = Nummer der ersten Aufnahme dieses Schritts (Zählung beginnt bei 0) -->
       <div class="schau-reiter" hidden>
-        <button type="button" aria-current="true">1. Hören</button>
-        <button type="button" aria-current="false">2. Sehen</button>
-        <button type="button" aria-current="false">3. Ergebnis</button>
+        <button type="button" data-ziel="0" aria-current="true">1. Hören</button>
+        <button type="button" data-ziel="1" aria-current="false">2. Sehen</button>
       </div>
       <div class="schau-buehne">
         <div class="schau-spur" tabindex="0" role="group" aria-label="Drei Aufnahmen aus der Werkstatt. Mit den Pfeiltasten blättern.">
 
-          <div class="schau-bild">
+          <div class="schau-bild" data-schritt="0">
             <div class="schau-medium">
               <video src="assets/motor-aussen.mp4" poster="assets/poster-aussen.jpg" controls playsinline preload="none" aria-label="Video: Motor von außen mit rasselnder Steuerkette"></video>
-              <button class="schau-play" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>Mit Ton abspielen</button>
+              <button class="schau-play" type="button" aria-label="Video mit Ton abspielen" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></button>
             </div>
             <div class="schau-text">
               <p><strong>So klingt eine verschlissene Steuerkette</strong>Motor von außen: Das Rasseln ist deutlich zu hören. Bitte mit Ton abspielen.</p>
@@ -798,10 +844,10 @@
             </div>
           </div>
 
-          <div class="schau-bild">
+          <div class="schau-bild" data-schritt="1">
             <div class="schau-medium">
               <video src="assets/motor-innen.mp4" poster="assets/poster-innen.jpg" controls playsinline loop preload="none" aria-label="Video: geöffneter Motor mit loser Steuerkette"></video>
-              <button class="schau-play" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>Video abspielen</button>
+              <button class="schau-play" type="button" aria-label="Video abspielen" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></button>
             </div>
             <div class="schau-text">
               <p><strong>So lose sitzt die Kette im Motor</strong>Blick in den geöffneten Motor: Die gelängte Kette hat sichtbar Spiel.</p>
@@ -809,12 +855,12 @@
             </div>
           </div>
 
-          <div class="schau-bild">
+          <div class="schau-bild" data-schritt="1">
             <div class="schau-medium">
               <img src="assets/kette.jpg" alt="Vier Steuerketten hängen nebeneinander an einem Werkzeug. Die alten Ketten sind länger als die neuen." width="880" height="1100" loading="lazy">
             </div>
             <div class="schau-text">
-              <p><strong>Das Ergebnis: alt neben neu</strong>Die ausgebauten Ketten hängen neben den neuen und sind sichtbar länger.</p>
+              <p><strong>Alt neben neu</strong>Die ausgebauten Ketten hängen neben den neuen und sind sichtbar länger.</p>
               <button class="knopf knopf-linie schau-naechster" type="button" data-ziel="0" hidden>Noch einmal von vorn</button>
             </div>
           </div>
@@ -823,6 +869,7 @@
         <div class="schau-ueber">
           <button class="schau-pfeil schau-zurueck" type="button" aria-label="Vorherige Aufnahme" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
           <button class="schau-pfeil schau-weiter" type="button" aria-label="Nächste Aufnahme" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+          <span class="schau-zaehler" hidden></span>
         </div>
       </div>
     </div>
@@ -1018,6 +1065,112 @@
 </section>
 
 
+<!-- ═══ EINLASSKANAL-REINIGUNG ═══ -->
+<section class="abschnitt" id="einlasskanaele">
+  <div class="innen">
+    <div class="sparte-kopf">
+      <h2>Einlasskanal-Reinigung für BMW-Diesel</h2>
+      <p class="gross">Sie fahren einen BMW-Diesel mit höherer Laufleistung? Wir reinigen die Einlasskanäle professionell durch Strahlen mit Walnussgranulat.</p>
+      <p class="fliess">Bei BMW-Dieselmotoren lagern sich mit zunehmender Laufleistung Ruß- und Ölrückstände im Ansaugtrakt und an den Einlassventilen ab. Diese Ablagerungen können den Luftdurchsatz beeinträchtigen und sich negativ auf Motorleistung und Motorlauf auswirken.</p>
+    </div>
+
+    <div class="sparte-raster">
+      <div>
+        <h3>Typische Symptome bei verschmutzten Einlasskanälen</h3>
+        <ul class="punkt-liste">
+          <li>Spürbarer Leistungsverlust</li>
+          <li>Schlechteres Ansprechverhalten</li>
+          <li>Unruhiger Motorlauf</li>
+          <li>Ruckeln beim Beschleunigen</li>
+          <li>Erhöhter Kraftstoffverbrauch</li>
+          <li>Schlechtere Beschleunigung</li>
+          <li>Starke Verrußung im Ansaugtrakt</li>
+          <li>Teilweise Fehlermeldungen im Motorsteuergerät</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Vorteile des Walnussstrahlens</h3>
+        <ul class="haken-liste">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Gründliche Entfernung von Ruß- und Ölkohleablagerungen</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Reinigung der Einlasskanäle und Einlassventile</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Verbesserung des Luftdurchsatzes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Wiederherstellung der ursprünglichen Strömungsverhältnisse</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Vorbeugung gegen zunehmende Ablagerungen</li>
+        </ul>
+        <div class="geeignet">
+          <h3>Geeignet für diese BMW-Motoren</h3>
+          <ul class="motor-marken">
+            <li>N47 <span>2.0 Diesel</span></li>
+            <li>N57 <span>3.0 Diesel</span></li>
+            <li>B47 <span>2.0 Diesel</span></li>
+            <li>B57 <span>3.0 Diesel</span></li>
+          </ul>
+          <p>Unter anderem verbaut in BMW 1er, 2er, 3er, 4er, 5er, 6er, 7er sowie X1, X3, X4, X5 und X6. Fachgerechte Reinigung mit professioneller Ausrüstung.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sparte-fuss">
+      <div>
+        <h3>Lohnt sich die Reinigung bei Ihrem Fahrzeug?</h3>
+        <p>Schreiben Sie uns Fahrzeugmodell, Baujahr, Motorisierung und Kilometerstand. Wir erstellen Ihnen gern ein unverbindliches Angebot. Termine nach Vereinbarung.</p>
+      </div>
+      <div class="sparte-aktionen">
+        <a class="knopf knopf-schwarz" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Einlasskanal-Reinigung.%0AFahrzeugmodell%3A%20%0ABaujahr%3A%20%0AMotorisierung%3A%20%0AKilometerstand%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
+        <a class="knopf knopf-linie" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ ZAHNRIEMENWECHSEL ═══ -->
+<section class="abschnitt sparte-hell" id="zahnriemen">
+  <div class="innen">
+    <div class="sparte-kopf">
+      <h2>Zahnriemen&shy;wechsel für VW, Audi, SEAT und Skoda</h2>
+      <p class="gross">Ihr Zahnriemen hat schon eine höhere Laufleistung? Dann sollten Sie den Wechsel nicht aufschieben.</p>
+      <p class="fliess">Für Fahrzeuge der VAG-Gruppe bieten wir zwei Varianten an.</p>
+    </div>
+
+    <div class="sparte-raster">
+      <div class="variante">
+        <h3>Zahnriemenwechsel</h3>
+        <ul class="haken-liste">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung des Zahnriemens im Komplettsatz</li>
+        </ul>
+      </div>
+      <div class="variante">
+        <h3>Zahnriemenwechsel mit Ölpumpen-Zahnriemen</h3>
+        <ul class="haken-liste">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung des Zahnriemens im Komplettsatz</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Zusätzlicher Wechsel des Ölpumpen-Zahnriemens</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung des Dichtflansches (riemenscheibenseitig)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Motorölwechsel inklusive Ölfilter</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sparte-grund">
+      <h3>Warum der Ölpumpen-Zahnriemen wichtig ist</h3>
+      <p>Bei Motoren mit einem Zahnriemen im Ölbad, der die Ölpumpe antreibt, kann sich das Riemenmaterial mit zunehmender Laufleistung ablösen. Die Rückstände können das Ölansaugsieb verstopfen und die Ölversorgung beeinträchtigen. Dadurch droht ein schleichender Motorschaden, der im schlimmsten Fall zu erheblichen Folgeschäden führt. Auch undichte Dichtflansche können zum Problem werden.</p>
+      <p class="zusatz">Mit Gewährleistung auf die durchgeführte Reparatur. Weitere Modelle auf Anfrage.</p>
+    </div>
+
+    <div class="sparte-fuss">
+      <div>
+        <h3>Interesse an einem Zahnriemenwechsel?</h3>
+        <p>Gern erstellen wir Ihnen ein unverbindliches Angebot für Ihr Fahrzeug. Schreiben Sie uns eine Nachricht oder rufen Sie an.</p>
+      </div>
+      <div class="sparte-aktionen">
+        <a class="knopf knopf-schwarz" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Zahnriemenwechsel.%0AFahrzeug%3A%20%0ABaujahr%3A%20%0AKilometerstand%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
+        <a class="knopf knopf-linie" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ═══ GEBRAUCHTWAGEN ═══ -->
 <section class="abschnitt" id="gebrauchtwagen">
   <div class="innen">
@@ -1064,6 +1217,16 @@
       <h3>Anfrage per WhatsApp</h3>
       <p>Füllen Sie die Felder aus. WhatsApp öffnet sich mit Ihrer fertigen Nachricht.</p>
       <div class="feld">
+        <label for="f-thema">Worum geht es?</label>
+        <select id="f-thema">
+          <option>Steuerkettenwechsel (BMW)</option>
+          <option>Einlasskanal-Reinigung (BMW)</option>
+          <option>Zahnriemenwechsel (VW, Audi, SEAT, Skoda)</option>
+          <option>Gebrauchtwagen</option>
+          <option>Etwas anderes</option>
+        </select>
+      </div>
+      <div class="feld">
         <label for="f-name">Name</label>
         <input type="text" id="f-name" autocomplete="name" required>
       </div>
@@ -1095,9 +1258,9 @@
         <img src="assets/logo.png" alt="SZ-Autohandel" width="520" height="321">
       </a>
       <ul>
-        <li><a href="#anzeichen">Anzeichen</a></li>
-        <li><a href="#leistung">Preise</a></li>
-        <li><a href="#modelle">Modelle</a></li>
+        <li><a href="#anzeichen">Steuerkette</a></li>
+        <li><a href="#einlasskanaele">Einlasskanäle</a></li>
+        <li><a href="#zahnriemen">Zahnriemen</a></li>
         <li><a href="#gebrauchtwagen">Fahrzeuge</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a href="impressum.html">Impressum</a></li>
@@ -1106,7 +1269,7 @@
     </div>
     <div class="fuss-zeile">
       <p>© <span id="jahr">2026</span> SZ-Autohandel GbR, Raum Osnabrück</p>
-      <p>BMW ist eine eingetragene Marke der BMW AG. SZ-Autohandel GbR ist ein unabhängiger Betrieb.</p>
+      <p>BMW, VW, Audi, SEAT und Skoda sind eingetragene Marken ihrer jeweiligen Inhaber. SZ-Autohandel GbR ist ein unabhängiger Betrieb.</p>
     </div>
   </div>
 </footer>
@@ -1148,6 +1311,7 @@
     var reiter = schau.querySelectorAll('.schau-reiter button');
     var zurueck = schau.querySelector('.schau-zurueck');
     var weiter = schau.querySelector('.schau-weiter');
+    var zaehler = schau.querySelector('.schau-zaehler');
     var sanft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var aktuell = 0;
     var warten;
@@ -1163,9 +1327,12 @@
 
     function markiere(i) {
       aktuell = i;
-      reiter.forEach(function (r, n) { r.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      var schritt = bilder[i].dataset.schritt;
+      reiter.forEach(function (r, n) { r.setAttribute('aria-current', String(n) === schritt ? 'true' : 'false'); });
       zurueck.hidden = i === 0;
       weiter.hidden = i === bilder.length - 1;
+      zaehler.textContent = (i + 1) + ' / ' + bilder.length;
+      zaehler.hidden = false;
       bilder.forEach(function (bild, n) {
         var video = bild.querySelector('video');
         if (video && n !== i) video.pause();
@@ -1177,7 +1344,7 @@
       markiere(i);
     }
 
-    reiter.forEach(function (r, n) { r.addEventListener('click', function () { gehe(n); }); });
+    reiter.forEach(function (r) { r.addEventListener('click', function () { gehe(Number(r.dataset.ziel)); }); });
     zurueck.addEventListener('click', function () { gehe(aktuell - 1); });
     weiter.addEventListener('click', function () { gehe(aktuell + 1); });
     schau.querySelectorAll('.schau-naechster').forEach(function (k) {
@@ -1380,7 +1547,7 @@
     e.preventDefault();
     var wert = function (id) { return document.getElementById(id).value.trim(); };
     var zeilen = [
-      'Hallo, ich interessiere mich für einen Steuerkettenwechsel.',
+      'Hallo, ich habe eine Anfrage: ' + wert('f-thema'),
       'Name: ' + wert('f-name'),
       'Fahrzeug: ' + wert('f-auto')
     ];
