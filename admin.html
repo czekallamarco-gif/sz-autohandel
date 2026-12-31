@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fahrzeug-Verwaltung | SZ-Autohandel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23fff'%3ESZ%3C/text%3E%3C/svg%3E">
+  <style>
+    @font-face {
+      font-family: 'Archivo';
+      font-style: normal;
+      font-display: swap;
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      src: url(assets/archivo.woff2) format('woff2');
+    }
+    :root {
+      --schwarz: #000000;
+      --weiss:   #ffffff;
+      --rot:     #D7141A;
+      --gruen:   #0B6B2E;
+      --hell:    #F1F1F1;
+      --grau:    #585858;
+      --linie:   #CFCFCF;
+      --seite:   clamp(1rem, 4vw, 2.5rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--schwarz);
+      background: var(--hell);
+    }
+    [hidden] { display: none !important; }
+    img { display: block; }
+    h1, h2, h3, .breit { font-stretch: 125%; font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; }
+    :focus-visible { outline: 3px solid var(--rot); outline-offset: 2px; }
+    .innen { max-width: 1040px; margin-inline: auto; padding-inline: var(--seite); }
+
+    .knopf {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.55rem 1.2rem;
+      font: inherit;
+      font-weight: 700;
+      font-stretch: 110%;
+      line-height: 1.2;
+      text-decoration: none;
+      color: var(--schwarz);
+      background: var(--weiss);
+      border: 2px solid var(--schwarz);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .knopf:hover { background: var(--schwarz); color: var(--weiss); }
+    .knopf-rot { background: var(--rot); border-color: var(--rot); color: var(--weiss); }
+    .knopf-rot:hover { background: var(--schwarz); border-color: var(--schwarz); }
+    .knopf-schwarz { background: var(--schwarz); color: var(--weiss); }
+    .knopf-schwarz:hover { background: var(--rot); border-color: var(--rot); }
+    .knopf[disabled] { opacity: 0.55; cursor: progress; }
+    .knopf-klein { min-height: 42px; padding: 0.4rem 0.9rem; font-size: 0.975rem; }
+
+    .kopf { background: var(--weiss); border-bottom: 3px solid var(--schwarz); }
+    .kopf .innen { display: flex; align-items: center; gap: 1rem; min-height: 76px; }
+    .kopf img { height: 52px; width: auto; }
+    .kopf p { font-size: 1.1rem; margin-right: auto; }
+
+    main { padding-block: clamp(1.5rem, 5vw, 3rem) 5rem; }
+    .kasten { background: var(--weiss); border: 2px solid var(--schwarz); padding: clamp(1.2rem, 3.5vw, 2rem); }
+    .kasten + .kasten, .kasten + .werkzeug, .werkzeug + .kasten, #liste + .kasten { margin-top: 1.5rem; }
+    .kasten > h1, .kasten > h2 { font-size: 1.45rem; margin-bottom: 1.25rem; }
+    .kasten > h2 + p { margin: -0.6rem 0 1.25rem; color: var(--grau); }
+
+    .anmeldung { max-width: 460px; margin-inline: auto; }
+    .feld { margin-bottom: 1.05rem; }
+    .feld label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+    .feld label small { font-size: inherit; font-weight: 400; color: var(--grau); }
+    .feld input, .feld textarea, .feld select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.8rem;
+      font: inherit;
+      color: var(--schwarz);
+      background: var(--weiss);
+      border: 2px solid var(--schwarz);
+      border-radius: 0;
+    }
+    .feld textarea { min-height: 8rem; resize: vertical; }
+    .feld input[type="file"] { padding: 0.5rem; }
+    .feld .hilfe { margin-top: 0.3rem; font-size: 0.925rem; color: var(--grau); }
+    .raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+    .raster .ganz { grid-column: 1 / -1; }
+    .haken { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1.25rem; font-weight: 700; }
+    .haken input { width: 24px; height: 24px; accent-color: var(--schwarz); }
+    .aktionen { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .vorschau { margin-top: 0.6rem; width: 200px; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--schwarz); }
+
+    .meldung { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--hell); border-left: 6px solid var(--schwarz); font-weight: 600; }
+    .meldung.fehler { border-left-color: var(--rot); }
+    .meldung.erfolg { border-left-color: var(--gruen); }
+
+    .werkzeug { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .werkzeug h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+
+    #liste { margin-top: 1.5rem; display: grid; gap: 1rem; }
+    .zeile {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr) auto;
+      gap: 1.1rem;
+      align-items: center;
+      background: var(--weiss);
+      border: 2px solid var(--schwarz);
+      padding: 0.9rem;
+    }
+    .zeile-bild { width: 132px; aspect-ratio: 4 / 3; background: #E4E4E4; border: 1px solid var(--linie); overflow: hidden; }
+    .zeile-bild img { width: 100%; height: 100%; object-fit: cover; }
+    .zeile h3 { font-size: 1.1rem; }
+    .zeile-meta { margin-top: 0.25rem; color: var(--grau); font-size: 0.975rem; }
+    .marke { display: inline-block; margin-top: 0.5rem; padding: 0.1rem 0.55rem; font-size: 0.875rem; font-weight: 700; border: 2px solid var(--schwarz); }
+    .marke.aus { color: var(--grau); border-color: var(--linie); }
+    .zeile-knoepfe { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; max-width: 260px; }
+    .zeile-frage { font-weight: 700; width: 100%; text-align: right; }
+    .leer { padding: 2rem 1.25rem; text-align: center; background: var(--weiss); border: 2px dashed var(--schwarz); }
+    .leer p { color: var(--grau); margin-top: 0.4rem; }
+
+    @media (max-width: 720px) {
+      .raster { grid-template-columns: minmax(0, 1fr); }
+      .zeile { grid-template-columns: 96px minmax(0, 1fr); }
+      .zeile-bild { width: 96px; }
+      .zeile-knoepfe { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+      .zeile-frage { text-align: left; }
+      .aktionen .knopf, .werkzeug .knopf { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="innen">
+    <a href="index.html" aria-label="Zur Website"><img src="assets/logo.png" alt="SZ-Autohandel" width="520" height="321"></a>
+    <p class="breit">Fahrzeug-Verwaltung</p>
+    <button class="knopf knopf-klein" id="abmelden" type="button" hidden>Abmelden</button>
+  </div>
+</header>
+
+<main class="innen">
+
+  <noscript><div class="kasten"><h1>JavaScript ist ausgeschaltet</h1><p>Die Verwaltung braucht JavaScript. Bitte im Browser einschalten.</p></div></noscript>
+
+  <!-- ═══ ANMELDUNG ═══ -->
+  <form class="kasten anmeldung" id="anmeldung" hidden>
+    <h1>Anmelden</h1>
+    <div class="feld">
+      <label for="a-mail">E-Mail</label>
+      <input type="email" id="a-mail" autocomplete="username" required>
+    </div>
+    <div class="feld">
+      <label for="a-pass">Passwort</label>
+      <input type="password" id="a-pass" autocomplete="current-password" required>
+    </div>
+    <button class="knopf knopf-rot" type="submit" style="width:100%">Anmelden</button>
+    <p class="meldung fehler" id="anmeldungMeldung" role="alert" hidden></p>
+  </form>
+
+  <!-- ═══ VERWALTUNG ═══ -->
+  <div id="verwaltung" hidden>
+
+    <div class="werkzeug">
+      <h1>Inserierte Fahrzeuge</h1>
+      <button class="knopf knopf-rot" id="neu" type="button">Neues Fahrzeug inserieren</button>
+    </div>
+    <p class="meldung" id="meldung" role="status" hidden></p>
+
+    <!-- Formular: neues Fahrzeug oder bearbeiten -->
+    <form class="kasten" id="formular" hidden novalidate style="margin-top:1.5rem">
+      <h2 id="formularTitel">Neues Fahrzeug inserieren</h2>
+      <div class="raster">
+        <div class="feld ganz">
+          <label for="f-titel">Name</label>
+          <input type="text" id="f-titel" maxlength="120" placeholder="z. B. BMW 320d Touring" required>
+        </div>
+        <div class="feld ganz">
+          <label for="f-modell">Modell <small>(optional)</small></label>
+          <input type="text" id="f-modell" maxlength="120" placeholder="z. B. F31, Sport Line, Automatik">
+        </div>
+        <div class="feld">
+          <label for="f-ez">Erstzulassung <small>(optional)</small></label>
+          <input type="text" id="f-ez" maxlength="7" inputmode="numeric" placeholder="MM/JJJJ, z. B. 03/2016">
+        </div>
+        <div class="feld">
+          <label for="f-km">Kilometerstand <small>(optional)</small></label>
+          <input type="number" id="f-km" min="0" max="2000000" step="1" inputmode="numeric" placeholder="z. B. 185000">
+        </div>
+        <div class="feld">
+          <label for="f-preis">Preis in Euro <small>(optional)</small></label>
+          <input type="number" id="f-preis" min="0" max="10000000" step="1" inputmode="numeric" placeholder="z. B. 12900">
+        </div>
+        <div class="feld">
+          <label for="f-kw">Leistung in kW <small>(optional)</small></label>
+          <input type="number" id="f-kw" min="0" max="2000" step="1" inputmode="numeric" placeholder="z. B. 140">
+          <p class="hilfe" id="psHilfe">Die PS-Zahl wird automatisch berechnet.</p>
+        </div>
+        <div class="feld">
+          <label for="f-kraftstoff">Kraftstoff <small>(optional)</small></label>
+          <select id="f-kraftstoff">
+            <option value="">Keine Angabe</option>
+            <option>Diesel</option>
+            <option>Benzin</option>
+            <option>Hybrid</option>
+            <option>Elektro</option>
+            <option>Gas</option>
+          </select>
+        </div>
+        <div class="feld">
+          <label for="f-getriebe">Getriebe <small>(optional)</small></label>
+          <select id="f-getriebe">
+            <option value="">Keine Angabe</option>
+            <option>Schaltgetriebe</option>
+            <option>Automatik</option>
+          </select>
+        </div>
+        <div class="feld ganz">
+          <label for="f-text">Beschreibung <small>(optional)</small></label>
+          <textarea id="f-text" maxlength="1500" placeholder="Ausstattung, Zustand, Besonderheiten"></textarea>
+        </div>
+        <div class="feld ganz">
+          <label for="f-link">Link zum Inserat auf mobile.de <small>(optional)</small></label>
+          <input type="url" id="f-link" maxlength="500" placeholder="https://suchen.mobile.de/…">
+        </div>
+        <div class="feld ganz">
+          <label for="f-foto">Foto <small>(optional)</small></label>
+          <input type="file" id="f-foto" accept="image/*">
+          <p class="hilfe">Ein Foto im Querformat wirkt am besten. Es wird automatisch verkleinert.</p>
+          <img class="vorschau" id="fotoVorschau" alt="Vorschau des Fotos" hidden>
+        </div>
+      </div>
+      <label class="haken"><input type="checkbox" id="f-sichtbar" checked> Auf der Website anzeigen</label>
+      <div class="aktionen">
+        <button class="knopf knopf-rot" id="speichern" type="submit">Fahrzeug speichern</button>
+        <button class="knopf" id="abbrechen" type="button">Abbrechen</button>
+      </div>
+      <p class="meldung fehler" id="formularMeldung" role="alert" hidden></p>
+    </form>
+
+    <div id="liste"></div>
+
+    <!-- Einstellungen -->
+    <form class="kasten" id="einstellungen">
+      <h2>Link zur Händlerseite bei mobile.de</h2>
+      <p>Erscheint auf der Website unter den Fahrzeugen als Knopf „Alle Fahrzeuge auf mobile.de ansehen“. Leer lassen, um den Knopf auszublenden.</p>
+      <div class="feld">
+        <label for="e-haendler">Adresse der Händlerseite</label>
+        <input type="url" id="e-haendler" maxlength="500" placeholder="https://home.mobile.de/…">
+      </div>
+      <button class="knopf knopf-schwarz" type="submit">Link speichern</button>
+      <p class="meldung" id="einstellungenMeldung" role="status" hidden></p>
+    </form>
+
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/supabase.js"></script>
+<script>
+(function () {
+  var cfg = window.SZ_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var anmeldung = $('anmeldung'), verwaltung = $('verwaltung'), formular = $('formular'), liste = $('liste');
+  var bearbeiteId = null;      // null = neues Fahrzeug
+  var altesFoto = null;        // Pfad des bisherigen Fotos beim Bearbeiten
+  var fahrzeuge = [];
+
+  function zeige(element, text, art) {
+    element.textContent = text || '';
+    element.hidden = !text;
+    element.classList.remove('fehler', 'erfolg');
+    if (art) element.classList.add(art);
+  }
+  function el(tag, text, klasse) {
+    var e = document.createElement(tag);
+    if (text) e.textContent = text;
+    if (klasse) e.className = klasse;
+    return e;
+  }
+  function zahl(n) { return Number(n).toLocaleString('de-DE'); }
+  function fotoUrl(pfad) { return cfg.url + '/storage/v1/object/public/fahrzeuge/' + encodeURIComponent(pfad); }
+
+  if (!cfg.url || !cfg.key || !window.supabase) {
+    anmeldung.hidden = false;
+    zeige($('anmeldungMeldung'), 'Die Verwaltung ist noch nicht mit der Datenbank verbunden.', 'fehler');
+    return;
+  }
+  var sb = window.supabase.createClient(cfg.url, cfg.key);
+
+  // ── Anmelden und Abmelden ──
+  function zeigeAnmeldung(text) {
+    verwaltung.hidden = true;
+    $('abmelden').hidden = true;
+    anmeldung.hidden = false;
+    zeige($('anmeldungMeldung'), text, 'fehler');
+  }
+  function starte() {
+    sb.rpc('ist_admin').then(function (antwort) {
+      if (antwort.error || antwort.data !== true) {
+        sb.auth.signOut();
+        zeigeAnmeldung('Dieses Konto darf die Fahrzeuge nicht verwalten.');
+        return;
+      }
+      anmeldung.hidden = true;
+      verwaltung.hidden = false;
+      $('abmelden').hidden = false;
+      ladeFahrzeuge();
+      ladeEinstellungen();
+    });
+  }
+  anmeldung.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var knopf = anmeldung.querySelector('button');
+    knopf.disabled = true;
+    zeige($('anmeldungMeldung'), '');
+    sb.auth.signInWithPassword({ email: $('a-mail').value.trim(), password: $('a-pass').value }).then(function (antwort) {
+      knopf.disabled = false;
+      if (antwort.error) {
+        zeige($('anmeldungMeldung'), 'Anmeldung nicht möglich. Bitte E-Mail und Passwort prüfen.', 'fehler');
+        return;
+      }
+      $('a-pass').value = '';
+      starte();
+    });
+  });
+  $('abmelden').addEventListener('click', function () {
+    sb.auth.signOut().then(function () { zeigeAnmeldung(''); });
+  });
+  sb.auth.getSession().then(function (antwort) {
+    if (antwort.data && antwort.data.session) starte(); else zeigeAnmeldung('');
+  });
+
+  // ── Liste der Fahrzeuge ──
+  function ladeFahrzeuge() {
+    sb.from('fahrzeuge').select('*').order('erstellt_am', { ascending: false }).then(function (antwort) {
+      if (antwort.error) { zeige($('meldung'), 'Die Fahrzeuge konnten nicht geladen werden. Bitte Seite neu laden.', 'fehler'); return; }
+      fahrzeuge = antwort.data;
+      zeichneListe();
+    });
+  }
+  function zeichneListe() {
+    while (liste.firstChild) liste.removeChild(liste.firstChild);
+    if (!fahrzeuge.length) {
+      var leer = el('div', null, 'leer');
+      leer.appendChild(el('strong', 'Noch kein Fahrzeug inseriert'));
+      leer.appendChild(el('p', 'Über „Neues Fahrzeug inserieren“ legen Sie das erste an.'));
+      liste.appendChild(leer);
+      return;
+    }
+    fahrzeuge.forEach(function (f) {
+      var zeile = el('div', null, 'zeile');
+      var bild = el('div', null, 'zeile-bild');
+      if (f.foto_pfad) { var img = el('img'); img.src = fotoUrl(f.foto_pfad); img.alt = ''; img.loading = 'lazy'; bild.appendChild(img); }
+      zeile.appendChild(bild);
+
+      var mitte = el('div');
+      mitte.appendChild(el('h3', f.titel));
+      var meta = [];
+      if (f.modell) meta.push(f.modell);
+      if (f.erstzulassung) meta.push('EZ ' + f.erstzulassung);
+      if (f.kilometerstand != null) meta.push(zahl(f.kilometerstand) + ' km');
+      if (f.preis != null) meta.push(zahl(f.preis) + ' €');
+      if (meta.length) mitte.appendChild(el('p', meta.join(', '), 'zeile-meta'));
+      mitte.appendChild(el('span', f.sichtbar ? 'Auf der Website sichtbar' : 'Versteckt', 'marke' + (f.sichtbar ? '' : ' aus')));
+      zeile.appendChild(mitte);
+
+      var knoepfe = el('div', null, 'zeile-knoepfe');
+      function normaleKnoepfe() {
+        while (knoepfe.firstChild) knoepfe.removeChild(knoepfe.firstChild);
+        var b = el('button', 'Bearbeiten', 'knopf knopf-klein'); b.type = 'button';
+        b.addEventListener('click', function () { oeffneFormular(f); });
+        var s = el('button', f.sichtbar ? 'Verstecken' : 'Anzeigen', 'knopf knopf-klein'); s.type = 'button';
+        s.addEventListener('click', function () {
+          s.disabled = true;
+          sb.from('fahrzeuge').update({ sichtbar: !f.sichtbar }).eq('id', f.id).then(function (antwort) {
+            if (antwort.error) { zeige($('meldung'), 'Das hat nicht geklappt. Bitte noch einmal versuchen.', 'fehler'); s.disabled = false; return; }
+            zeige($('meldung'), f.sichtbar ? 'Fahrzeug versteckt.' : 'Fahrzeug wird jetzt angezeigt.', 'erfolg');
+            ladeFahrzeuge();
+          });
+        });
+        var l = el('button', 'Löschen', 'knopf knopf-klein'); l.type = 'button';
+        l.addEventListener('click', frageLoeschen);
+        knoepfe.appendChild(b); knoepfe.appendChild(s); knoepfe.appendChild(l);
+      }
+      function frageLoeschen() {
+        while (knoepfe.firstChild) knoepfe.removeChild(knoepfe.firstChild);
+        knoepfe.appendChild(el('p', 'Wirklich löschen?', 'zeile-frage'));
+        var ja = el('button', 'Ja, löschen', 'knopf knopf-klein knopf-rot'); ja.type = 'button';
+        var nein = el('button', 'Behalten', 'knopf knopf-klein'); nein.type = 'button';
+        nein.addEventListener('click', normaleKnoepfe);
+        ja.addEventListener('click', function () {
+          ja.disabled = true;
+          sb.from('fahrzeuge').delete().eq('id', f.id).then(function (antwort) {
+            if (antwort.error) { zeige($('meldung'), 'Löschen hat nicht geklappt. Bitte noch einmal versuchen.', 'fehler'); normaleKnoepfe(); return; }
+            if (f.foto_pfad) sb.storage.from('fahrzeuge').remove([f.foto_pfad]);
+            if (bearbeiteId === f.id) schliesseFormular();
+            zeige($('meldung'), 'Fahrzeug gelöscht.', 'erfolg');
+            ladeFahrzeuge();
+          });
+        });
+        knoepfe.appendChild(ja); knoepfe.appendChild(nein);
+        ja.focus();
+      }
+      normaleKnoepfe();
+      zeile.appendChild(knoepfe);
+      liste.appendChild(zeile);
+    });
+  }
+
+  // ── Formular ──
+  function setze(id, wert) { $(id).value = wert == null ? '' : wert; }
+  function oeffneFormular(f) {
+    bearbeiteId = f ? f.id : null;
+    altesFoto = f ? f.foto_pfad : null;
+    $('formularTitel').textContent = f ? 'Fahrzeug bearbeiten' : 'Neues Fahrzeug inserieren';
+    $('speichern').textContent = f ? 'Änderungen speichern' : 'Fahrzeug speichern';
+    f = f || {};
+    setze('f-titel', f.titel); setze('f-modell', f.modell); setze('f-ez', f.erstzulassung);
+    setze('f-km', f.kilometerstand); setze('f-preis', f.preis); setze('f-kw', f.leistung_kw);
+    setze('f-kraftstoff', f.kraftstoff); setze('f-getriebe', f.getriebe);
+    setze('f-text', f.beschreibung); setze('f-link', f.mobile_link);
+    $('f-foto').value = '';
+    $('f-sichtbar').checked = f.sichtbar !== false;
+    var v = $('fotoVorschau');
+    if (f.foto_pfad) { v.src = fotoUrl(f.foto_pfad); v.hidden = false; } else { v.removeAttribute('src'); v.hidden = true; }
+    zeigePs();
+    zeige($('formularMeldung'), '');
+    zeige($('meldung'), '');
+    formular.hidden = false;
+    $('neu').hidden = true;
+    formular.scrollIntoView({ block: 'start' });
+    $('f-titel').focus({ preventScroll: true });
+  }
+  function schliesseFormular() {
+    formular.hidden = true;
+    $('neu').hidden = false;
+    bearbeiteId = null;
+    altesFoto = null;
+  }
+  function zeigePs() {
+    var kw = parseInt($('f-kw').value, 10);
+    $('psHilfe').textContent = kw > 0 ? 'Entspricht ' + Math.round(kw * 1.35962) + ' PS.' : 'Die PS-Zahl wird automatisch berechnet.';
+  }
+  $('f-kw').addEventListener('input', zeigePs);
+  $('neu').addEventListener('click', function () { oeffneFormular(null); });
+  $('abbrechen').addEventListener('click', schliesseFormular);
+  $('f-foto').addEventListener('change', function () {
+    var datei = $('f-foto').files[0];
+    var v = $('fotoVorschau');
+    if (!datei) return;
+    v.src = URL.createObjectURL(datei);
+    v.hidden = false;
+  });
+
+  // Foto vor dem Hochladen verkleinern (längste Seite 1600 Pixel, JPEG)
+  function verkleinere(datei) {
+    function ausBild(quelle, breite, hoehe) {
+      var faktor = Math.min(1, 1600 / Math.max(breite, hoehe));
+      var c = document.createElement('canvas');
+      c.width = Math.round(breite * faktor);
+      c.height = Math.round(hoehe * faktor);
+      c.getContext('2d').drawImage(quelle, 0, 0, c.width, c.height);
+      return new Promise(function (fertig, fehler) {
+        c.toBlob(function (blob) { blob ? fertig(blob) : fehler(new Error('Bild')); }, 'image/jpeg', 0.84);
+      });
+    }
+    if (window.createImageBitmap) {
+      return createImageBitmap(datei, { imageOrientation: 'from-image' }).then(function (b) { return ausBild(b, b.width, b.height); });
+    }
+    return new Promise(function (fertig, fehler) {
+      var img = new Image();
+      img.onload = function () { ausBild(img, img.naturalWidth, img.naturalHeight).then(fertig, fehler); };
+      img.onerror = function () { fehler(new Error('Bild')); };
+      img.src = URL.createObjectURL(datei);
+    });
+  }
+  function ganzeZahl(id) {
+    var roh = $(id).value.trim();
+    if (roh === '') return null;
+    var n = parseInt(roh, 10);
+    return isNaN(n) || n < 0 ? NaN : n;
+  }
+
+  formular.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var meldung = $('formularMeldung');
+    var daten = {
+      titel: $('f-titel').value.trim(),
+      modell: $('f-modell').value.trim() || null,
+      erstzulassung: $('f-ez').value.trim() || null,
+      kilometerstand: ganzeZahl('f-km'),
+      preis: ganzeZahl('f-preis'),
+      leistung_kw: ganzeZahl('f-kw'),
+      kraftstoff: $('f-kraftstoff').value || null,
+      getriebe: $('f-getriebe').value || null,
+      beschreibung: $('f-text').value.trim() || null,
+      mobile_link: $('f-link').value.trim() || null,
+      sichtbar: $('f-sichtbar').checked
+    };
+    if (!daten.titel) { zeige(meldung, 'Bitte einen Namen für das Fahrzeug eintragen.', 'fehler'); $('f-titel').focus(); return; }
+    if (daten.erstzulassung && !/^(0[1-9]|1[0-2])\/(19|20)\d\d$/.test(daten.erstzulassung)) { zeige(meldung, 'Die Erstzulassung bitte als MM/JJJJ eintragen, zum Beispiel 03/2016.', 'fehler'); $('f-ez').focus(); return; }
+    if ([daten.kilometerstand, daten.preis, daten.leistung_kw].some(function (n) { return n !== null && isNaN(n); })) { zeige(meldung, 'Kilometerstand, Preis und Leistung bitte als ganze Zahl ohne Punkt eintragen.', 'fehler'); return; }
+    if (daten.mobile_link && !/^https:\/\//.test(daten.mobile_link)) { zeige(meldung, 'Der Link muss mit https:// beginnen.', 'fehler'); $('f-link').focus(); return; }
+
+    var knopf = $('speichern');
+    knopf.disabled = true;
+    zeige(meldung, '');
+    var datei = $('f-foto').files[0];
+    var neuesFoto = null;
+
+    var schritt = Promise.resolve();
+    if (datei) {
+      schritt = verkleinere(datei).then(function (blob) {
+        neuesFoto = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)) + '.jpg';
+        return sb.storage.from('fahrzeuge').upload(neuesFoto, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+      }).then(function (antwort) {
+        if (antwort.error) throw new Error('foto');
+        daten.foto_pfad = neuesFoto;
+      });
+    }
+    schritt.then(function () {
+      return bearbeiteId
+        ? sb.from('fahrzeuge').update(daten).eq('id', bearbeiteId)
+        : sb.from('fahrzeuge').insert(daten);
+    }).then(function (antwort) {
+      if (antwort.error) throw new Error('speichern');
+      if (neuesFoto && altesFoto) sb.storage.from('fahrzeuge').remove([altesFoto]);
+      var warNeu = !bearbeiteId;
+      schliesseFormular();
+      zeige($('meldung'), warNeu ? 'Fahrzeug gespeichert.' : 'Änderungen gespeichert.', 'erfolg');
+      ladeFahrzeuge();
+    }).catch(function (fehler) {
+      if (neuesFoto && fehler.message === 'speichern') sb.storage.from('fahrzeuge').remove([neuesFoto]);
+      zeige(meldung, fehler.message === 'foto' || fehler.message === 'Bild'
+        ? 'Das Foto konnte nicht hochgeladen werden. Bitte ein anderes Bild versuchen.'
+        : 'Speichern hat nicht geklappt. Bitte noch einmal versuchen.', 'fehler');
+    }).then(function () { knopf.disabled = false; });
+  });
+
+  // ── Einstellungen ──
+  function ladeEinstellungen() {
+    sb.from('einstellungen').select('wert').eq('schluessel', 'mobile_haendler_link').then(function (antwort) {
+      if (!antwort.error && antwort.data.length) $('e-haendler').value = antwort.data[0].wert || '';
+    });
+  }
+  $('einstellungen').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var wert = $('e-haendler').value.trim();
+    var meldung = $('einstellungenMeldung');
+    if (wert && !/^https:\/\//.test(wert)) { zeige(meldung, 'Der Link muss mit https:// beginnen.', 'fehler'); return; }
+    sb.from('einstellungen').upsert({ schluessel: 'mobile_haendler_link', wert: wert || null }).then(function (antwort) {
+      zeige(meldung, antwort.error ? 'Speichern hat nicht geklappt. Bitte noch einmal versuchen.' : 'Link gespeichert.', antwort.error ? 'fehler' : 'erfolg');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
