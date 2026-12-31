@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BMW-Steuerkettenwechsel im Raum Osnabrück | SZ-Autohandel GbR</title>
-  <meta name="description" content="Steuerkettenwechsel für BMW im Raum Osnabrück: Motoren N47, N57, B47 und B57, weitere auf Anfrage. Komplettpreise ab 1.400 € inklusive MwSt. Außerdem Einlasskanal-Reinigung, Zahnriemenwechsel für VW, Audi, SEAT und Skoda sowie Gebrauchtwagen mit Ankauf.">
+  <title>SZ-Autohandel GbR | BMW-Spezialist im Raum Osnabrück</title>
+  <meta name="description" content="Auf BMW spezialisiert im Raum Osnabrück: Steuerkettenwechsel ab 1.400 € inklusive MwSt., Einlasskanal-Reinigung, Zahnriemenwechsel für VW, Audi, SEAT und Skoda sowie Gebrauchtwagen mit Ankauf.">
+  <link rel="canonical" href="https://sz-autohandel.de/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D7141A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23fff'%3ESZ%3C/text%3E%3C/svg%3E">
-
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/stil.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,838 +26,24 @@
     "areaServed": "Osnabrück"
   }
   </script>
-
-  <style>
-    /* Schrift liegt als Datei im Ordner assets: keine Verbindung zu Google Fonts nötig */
-    @font-face {
-      font-family: 'Archivo';
-      font-style: normal;
-      font-display: swap;
-      font-weight: 100 900;
-      font-stretch: 62% 125%;
-      src: url(assets/archivo.woff2) format('woff2');
-    }
-
-    /* ── Farben und Maße ── */
-    :root {
-      --schwarz: #000000;
-      --weiss:   #ffffff;
-      --rot:     #D7141A;
-      --hell:    #F1F1F1;
-      --grau:    #585858;
-      --hellgrau:#C9C9C9;
-      --linie:   #CFCFCF;
-      --dunkellinie: #4A4A4A;
-      --seite:   clamp(1.25rem, 4vw, 2.5rem);
-      --kopf:    88px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-padding-top: calc(var(--kopf) + 3px); -webkit-text-size-adjust: 100%; }
-    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-
-    body {
-      font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: var(--schwarz);
-      background: var(--weiss);
-    }
-    img, svg { display: block; }
-    a { color: inherit; }
-    ul { list-style: none; }
-    [hidden] { display: none !important; }
-
-    h1, h2, h3, .breit {
-      font-stretch: 125%;
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.015em;
-    }
-    h1, h2, h3 { overflow-wrap: break-word; hyphens: manual; }
-    h2 { font-size: clamp(1.6rem, 3.3vw, 2.6rem); }
-    .nw { white-space: nowrap; }
-
-    :focus-visible { outline: 3px solid var(--rot); outline-offset: 3px; }
-    .dunkel :focus-visible { outline-color: var(--weiss); }
-
-    .innen {
-      max-width: 1320px;
-      margin-inline: auto;
-      padding-inline: var(--seite);
-    }
-    .abschnitt { padding-block: clamp(4rem, 9vw, 7rem); }
-    .abschnitt-kopf { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
-    .abschnitt-kopf p { margin-top: 1rem; max-width: 60ch; color: var(--grau); }
-    .dunkel .abschnitt-kopf p { color: var(--hellgrau); }
-
-    /* ── Knöpfe ── */
-    .knopf {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      min-height: 54px;
-      padding: 0.75rem 1.5rem;
-      font: inherit;
-      font-weight: 700;
-      font-stretch: 110%;
-      line-height: 1.2;
-      text-align: center;
-      text-decoration: none;
-      border: 2px solid var(--schwarz);
-      cursor: pointer;
-      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .knopf svg { width: 20px; height: 20px; flex: none; }
-    .knopf-rot     { background: var(--rot); border-color: var(--rot); color: var(--weiss); }
-    .knopf-rot:hover { background: var(--schwarz); border-color: var(--schwarz); }
-    .knopf-linie   { background: transparent; color: var(--schwarz); }
-    .knopf-linie:hover { background: var(--schwarz); color: var(--weiss); }
-    .knopf-schwarz { background: var(--schwarz); color: var(--weiss); }
-    .knopf-schwarz:hover { background: var(--rot); border-color: var(--rot); }
-    .knopf-weiss   { background: var(--weiss); border-color: var(--weiss); color: var(--schwarz); }
-    .knopf-weiss:hover { background: var(--schwarz); border-color: var(--schwarz); color: var(--weiss); }
-
-    /* ── Kopfleiste ── */
-    .kopf {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--weiss);
-      border-bottom: 3px solid var(--schwarz);
-    }
-    .kopf-innen { position: relative; height: var(--kopf); display: flex; align-items: center; }
-    .kopf-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
-    .kopf-logo img { height: 68px; width: auto; }
-    .menue { display: flex; align-items: center; gap: 2rem; width: 100%; }
-    .menue li:nth-child(3) { margin-right: auto; }
-    .menue a:not(.knopf) {
-      display: block;
-      padding: 0.5rem 0;
-      font-weight: 700;
-      font-stretch: 110%;
-      text-decoration: none;
-      border-bottom: 3px solid transparent;
-    }
-    .menue a:not(.knopf):hover { border-bottom-color: var(--rot); }
-    .menue .knopf { min-height: 46px; padding: 0.5rem 1.1rem; }
-    .menue-knopf {
-      display: none;
-      margin-left: auto;
-      width: 48px; height: 48px;
-      background: none;
-      border: 2px solid var(--schwarz);
-      cursor: pointer;
-    }
-    .menue-knopf span { display: block; width: 22px; height: 2.5px; margin: 4px auto; background: var(--schwarz); }
-
-    /* ── Start ── */
-    .start { background: linear-gradient(to right, var(--weiss) 0 50%, var(--schwarz) 50% 100%); }
-    .start-raster { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 32%, 410px); }
-    .start-text {
-      background: var(--weiss);
-      padding-block: clamp(3.5rem, 8vw, 6.5rem);
-      padding-right: 3rem;
-    }
-    .start-text h1 { font-size: clamp(2rem, calc(6.1vw - 21px), 3.7rem); line-height: 1.04; hyphens: manual; }
-    .start-text h1 span { display: block; white-space: nowrap; }
-    .start-frage {
-      margin-top: 1.75rem;
-      max-width: 36ch;
-      font-size: clamp(1.2rem, 1.9vw, 1.45rem);
-      font-weight: 700;
-      line-height: 1.35;
-    }
-    .start-fliess { margin-top: 1rem; max-width: 50ch; font-size: 1.125rem; color: var(--grau); }
-    .start-aktionen { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2.25rem; }
-
-    .preisschild {
-      background: var(--schwarz);
-      color: var(--weiss);
-      padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 4.5rem) clamp(1.75rem, 3.2vw, 3rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .preisschild h2::before {
-      content: '';
-      display: block;
-      width: 3rem; height: 6px;
-      margin-bottom: 1rem;
-      background: var(--rot);
-    }
-    .preisschild h2 {
-      font-size: 1.0625rem;
-      font-stretch: 100%;
-      font-weight: 600;
-      letter-spacing: 0;
-      line-height: 1.4;
-      padding-bottom: 1rem;
-    }
-    .preisschild dl > div { padding: 1.1rem 0 1.25rem; border-top: 2px solid var(--dunkellinie); }
-    .preisschild dl > div:last-child { border-bottom: 2px solid var(--dunkellinie); }
-    .preisschild dt { font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
-    .preisschild dt span { display: block; font-weight: 400; color: var(--hellgrau); }
-    .preisschild dd {
-      margin-top: 0.3rem;
-      font-size: clamp(1.9rem, 3.1vw, 2.6rem);
-      font-stretch: 125%;
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-    }
-    .preisschild p { margin-top: 1.1rem; font-size: 0.975rem; line-height: 1.5; color: var(--hellgrau); }
-    .preisschild a {
-      align-self: flex-start;
-      margin-top: 1.1rem;
-      font-weight: 700;
-      text-underline-offset: 0.3em;
-      text-decoration-thickness: 2px;
-      text-decoration-color: var(--rot);
-    }
-    .preisschild a:hover { text-decoration-thickness: 4px; }
-
-    /* ── Laufende Kette als Trennband ── */
-    .kette {
-      height: 64px;
-      background-color: var(--schwarz);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40' viewBox='0 0 96 40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Crect x='58' y='9' width='76' height='22' rx='11'/%3E%3Crect x='-38' y='9' width='76' height='22' rx='11'/%3E%3C/g%3E%3Crect x='7' y='5' width='82' height='30' rx='15' fill='%23fff'/%3E%3Ccircle cx='24' cy='20' r='6'/%3E%3Ccircle cx='72' cy='20' r='6'/%3E%3C/svg%3E");
-      background-repeat: repeat-x;
-      background-position: 0 center;
-      background-size: 96px 40px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .kette { animation: kette-lauf 4.5s linear infinite; }
-      @keyframes kette-lauf { to { background-position: -96px center; } }
-    }
-
-    /* ── Fotos aus der Werkstatt ── */
-    .foto { border: 2px solid var(--schwarz); background: var(--schwarz); }
-    .foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-    .foto figcaption {
-      padding: 0.85rem 1.1rem;
-      background: var(--weiss);
-      border-top: 2px solid var(--schwarz);
-      font-size: 0.975rem;
-      line-height: 1.45;
-    }
-    .foto figcaption strong { display: block; }
-
-    /* ── Anzeichen ── */
-    .anzeichen-raster {
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      grid-template-areas: "foto text" "foto liste";
-      grid-template-rows: auto 1fr;
-      column-gap: clamp(2.5rem, 6vw, 5.5rem);
-      row-gap: 2rem;
-      align-items: start;
-    }
-    .anzeichen-text { grid-area: text; }
-    .schau { grid-area: foto; min-width: 0; border: 2px solid var(--schwarz); background: var(--weiss); }
-    .schau-reiter { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 2px solid var(--schwarz); }
-    .schau-reiter button {
-      min-height: 52px;
-      padding: 0.5rem 0.3rem;
-      font: inherit;
-      font-size: 0.975rem;
-      font-weight: 700;
-      font-stretch: 110%;
-      color: var(--schwarz);
-      background: var(--weiss);
-      border: 0;
-      border-left: 2px solid var(--schwarz);
-      cursor: pointer;
-    }
-    .schau-reiter button:first-child { border-left: 0; }
-    .schau-reiter button:hover { background: var(--hell); }
-    .schau-reiter button[aria-current="true"] { background: var(--schwarz); color: var(--weiss); }
-    .schau-reiter button:focus-visible { outline-offset: -5px; }
-    .schau-buehne { position: relative; }
-    .schau-spur {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-    }
-    .schau-spur::-webkit-scrollbar { display: none; }
-    .schau-spur:focus-visible { outline-offset: -3px; }
-    .schau-bild { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; }
-    .schau-medium { position: relative; aspect-ratio: 4 / 5; min-height: 0; overflow: hidden; background: var(--schwarz); }
-    /* Bild und Video füllen den Rahmen, ohne seine Höhe zu verändern */
-    .schau-medium img, .schau-medium video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    /* Startknopf und Pfeile: gleiche Gestaltung, alle auf einer Linie in der Bildmitte */
-    .schau-play, .schau-pfeil {
-      position: absolute;
-      top: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--schwarz);
-      background: var(--weiss);
-      border: 2px solid var(--schwarz);
-      cursor: pointer;
-      transition: background-color 0.12s, color 0.12s;
-    }
-    .schau-play:hover, .schau-pfeil:hover { background: var(--schwarz); color: var(--weiss); border-color: var(--weiss); }
-    .schau-play:focus-visible, .schau-pfeil:focus-visible { outline-offset: 3px; outline-color: var(--weiss); }
-    .schau-play { left: 50%; width: 76px; height: 76px; transform: translate(-50%, -50%); }
-    .schau-play svg { width: 30px; height: 30px; margin-left: 5px; }
-    .schau-ueber { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 4 / 5; pointer-events: none; }
-    .schau-pfeil { pointer-events: auto; width: 48px; height: 48px; transform: translateY(-50%); }
-    .schau-pfeil svg { width: 22px; height: 22px; }
-    .schau-zurueck { left: 0.75rem; }
-    .schau-weiter { right: 0.75rem; }
-    .schau-zaehler {
-      position: absolute;
-      top: 0.75rem; right: 0.75rem;
-      padding: 0.15rem 0.6rem;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--weiss);
-      background: var(--schwarz);
-    }
-    .schau-text {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 1rem 1.1rem 1.2rem;
-      border-top: 2px solid var(--schwarz);
-      line-height: 1.45;
-    }
-    .schau-text strong { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
-    .schau-text .knopf { min-height: 46px; padding: 0.5rem 1.1rem; margin-top: auto; }
-    .anzeichen-folge h3 { font-size: 1.2rem; margin-bottom: 1.1rem; }
-    .anzeichen-folge { grid-area: liste; }
-    .anzeichen-text p { margin-top: 1.25rem; max-width: 54ch; font-size: 1.125rem; }
-    .anzeichen-folge p { margin-top: 1.5rem; max-width: 54ch; }
-    .anzeichen-folge .knopf { margin-top: 1.5rem; }
-
-    /* ── Bauteile ── */
-    .teile-raster {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: clamp(2.5rem, 6vw, 5.5rem);
-      align-items: center;
-    }
-    .teile-text p { margin-top: 1.25rem; max-width: 50ch; font-size: 1.125rem; }
-    .teile-text dl { margin-top: 2rem; max-width: 34rem; }
-    .teile-text dl > div { padding: 1rem 0; border-top: 3px solid var(--schwarz); }
-    .teile-text dl > div:last-child { border-bottom: 3px solid var(--schwarz); }
-    .teile-text dt { font-size: 1.15rem; }
-    .teile-text dd { margin-top: 0.25rem; color: var(--grau); }
-    .anzeichen-liste li {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 1.15rem 0;
-      border-top: 3px solid var(--schwarz);
-      font-size: 1.2rem;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .anzeichen-liste li:last-child { border-bottom: 3px solid var(--schwarz); }
-    .anzeichen-liste li::before {
-      content: '';
-      flex: none;
-      width: 0.7rem; height: 0.7rem;
-      background: var(--rot);
-    }
-
-    /* ── Leistung und Preise ── */
-    .leistung { background: var(--hell); }
-    .leistung-raster {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: start;
-    }
-    .leistung-text > p { margin-top: 1.25rem; max-width: 44ch; font-size: 1.125rem; }
-    .gewaehr { margin-top: 2.25rem; padding: 1.25rem 0 1.25rem 1.4rem; border-left: 6px solid var(--rot); }
-    .gewaehr strong { display: block; font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
-    .gewaehr span { display: block; margin-top: 0.35rem; color: var(--grau); }
-
-    .auftrag { background: var(--weiss); border: 2px solid var(--schwarz); }
-    .auftrag h3 { padding: 1.25rem 1.5rem; font-size: 1.2rem; border-bottom: 2px solid var(--schwarz); }
-    .auftrag ul { padding: 0.35rem 1.5rem; }
-    .auftrag li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 0.8rem 0;
-      border-top: 1px solid var(--linie);
-      line-height: 1.4;
-    }
-    .auftrag li:first-child { border-top: 0; }
-    .auftrag li svg { flex: none; width: 22px; height: 22px; margin-top: 0.05rem; color: var(--rot); }
-    .auftrag-preise { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--schwarz); }
-    .auftrag-preise > div { padding: 1.35rem 1.5rem 1.5rem; background: var(--schwarz); color: var(--weiss); }
-    .auftrag-preise > div + div { border-left: 2px solid var(--weiss); }
-    .auftrag-preise dt { font-weight: 700; line-height: 1.3; }
-    .auftrag-preise dt span { display: block; font-weight: 400; color: var(--hellgrau); }
-    .auftrag-preise dd { margin-top: 0.5rem; font-size: clamp(1.6rem, 2.9vw, 2.3rem); white-space: nowrap; }
-    .auftrag-fuss { margin-top: 1rem; font-size: 0.95rem; color: var(--grau); }
-
-    /* ── Steuerkettenschaden ── */
-    .schaden { background: var(--hell); padding-block: clamp(3rem, 6vw, 4.5rem); }
-    .schaden-raster {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem 3rem;
-    }
-    .schaden-raster > div { flex: 1 1 28rem; padding-left: 1.4rem; border-left: 6px solid var(--rot); }
-    .schaden p { margin-top: 1rem; max-width: 56ch; font-size: 1.125rem; color: var(--grau); }
-
-    /* ── Modelle ── */
-    .modelle { background: var(--schwarz); color: var(--weiss); }
-    .finder {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      border: 2px solid var(--weiss);
-      margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    }
-    .finder-wahl { padding: clamp(1.25rem, 3vw, 2rem); }
-    .finder-schritt + .finder-schritt { margin-top: 1.75rem; }
-    .finder-schritt h3 { font-size: 1.1rem; margin-bottom: 0.9rem; }
-    .finder-schritt p { color: var(--hellgrau); }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .chip {
-      min-width: 3.6rem;
-      min-height: 46px;
-      padding: 0.4rem 0.8rem;
-      font: inherit;
-      font-weight: 700;
-      color: var(--weiss);
-      background: transparent;
-      border: 2px solid var(--dunkellinie);
-      cursor: pointer;
-      transition: background-color 0.12s, color 0.12s, border-color 0.12s;
-    }
-    .chip:hover { border-color: var(--weiss); }
-    .chip[aria-pressed="true"] { background: var(--weiss); border-color: var(--weiss); color: var(--schwarz); }
-    .finder-ergebnis {
-      background: var(--weiss);
-      color: var(--schwarz);
-      padding: clamp(1.25rem, 3vw, 2rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .finder-ergebnis :focus-visible { outline-color: var(--rot); }
-    .finder-leer { max-width: 30ch; font-size: 1.125rem; color: var(--grau); }
-    .finder-ergebnis h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
-    .finder-ergebnis dl { margin-top: 1.1rem; }
-    .finder-ergebnis dl > div { padding: 0.9rem 0; border-top: 2px solid var(--schwarz); }
-    .finder-ergebnis dl > div:last-child { border-bottom: 2px solid var(--schwarz); }
-    .finder-ergebnis dt { font-weight: 700; line-height: 1.3; }
-    .finder-ergebnis dt span { font-weight: 400; color: var(--grau); }
-    .finder-ergebnis dd { margin-top: 0.15rem; font-size: 1.7rem; color: var(--rot); white-space: nowrap; }
-    .finder-hinweis { margin-top: 1rem; font-size: 0.95rem; color: var(--grau); }
-    .finder-ergebnis .knopf { margin-top: 1.25rem; }
-
-    .motoren-titel { font-size: 1.2rem; margin-bottom: 1.5rem; }
-    .motoren { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem; }
-    .motor { border-top: 4px solid var(--weiss); padding-top: 1.1rem; }
-    .motor h3, .motor h4 { font-size: clamp(1.9rem, 3vw, 2.5rem); font-stretch: 125%; font-weight: 800; line-height: 1; letter-spacing: -0.015em; }
-    .motor summary { list-style: none; cursor: default; }
-    .motor summary::-webkit-details-marker { display: none; }
-    .motor summary p { margin-top: 0.4rem; color: var(--hellgrau); }
-    .motor summary p strong { color: var(--weiss); }
-    .motor dl { margin-top: 1.1rem; }
-    .motor dl > div {
-      display: grid;
-      grid-template-columns: 2.6rem minmax(0, 1fr);
-      gap: 0.75rem;
-      padding: 0.5rem 0;
-      border-top: 1px solid var(--dunkellinie);
-      font-size: 0.975rem;
-    }
-    .motor dt { font-weight: 700; }
-    .motor dd { color: var(--hellgrau); }
-
-    /* ── Weitere Sparten: Einlasskanäle und Zahnriemen ── */
-    .sparte-hell { background: var(--hell); }
-    .sparte-kopf { max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
-    .sparte-kopf .gross { margin-top: 1.25rem; font-size: clamp(1.15rem, 1.8vw, 1.35rem); font-weight: 700; line-height: 1.4; }
-    .sparte-kopf .fliess { margin-top: 1rem; font-size: 1.125rem; color: var(--grau); }
-    .sparte-raster {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
-    }
-    .sparte-raster h3, .sparte-grund h3 { font-size: 1.2rem; margin-bottom: 1.1rem; }
-    .punkt-liste li, .haken-liste li {
-      display: flex;
-      gap: 0.9rem;
-      padding: 0.75rem 0;
-      border-top: 1px solid var(--linie);
-      line-height: 1.4;
-    }
-    .punkt-liste li:last-child, .haken-liste li:last-child { border-bottom: 1px solid var(--linie); }
-    .punkt-liste li { align-items: baseline; font-weight: 600; }
-    .punkt-liste li::before { content: ''; flex: none; width: 0.6rem; height: 0.6rem; background: var(--rot); }
-    .haken-liste li { align-items: flex-start; }
-    .haken-liste svg { flex: none; width: 22px; height: 22px; margin-top: 0.05rem; color: var(--rot); }
-    .geeignet { margin-top: 2rem; }
-    .motor-marken { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .motor-marken li { padding: 0.3rem 0.75rem; font-weight: 700; border: 2px solid var(--schwarz); }
-    .motor-marken span { font-weight: 400; }
-    .geeignet p { margin-top: 0.9rem; color: var(--grau); }
-    .variante { background: var(--weiss); border: 2px solid var(--schwarz); padding: 1.4rem 1.5rem 1.5rem; }
-    .variante .haken-liste li:last-child { border-bottom: 0; padding-bottom: 0; }
-    .sparte-grund { margin-top: clamp(2rem, 4vw, 3rem); max-width: 46rem; }
-    .sparte-grund p + p { margin-top: 0.9rem; }
-    .sparte-grund .zusatz { font-weight: 700; }
-    .sparte-fuss {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem 2.5rem;
-      margin-top: clamp(2rem, 4vw, 3.25rem);
-      padding: 1.5rem;
-      background: var(--weiss);
-      border: 2px solid var(--schwarz);
-    }
-    .sparte-fuss > div:first-child { flex: 1 1 24rem; }
-    .sparte-fuss h3 { font-size: 1.25rem; }
-    .sparte-fuss p { margin-top: 0.5rem; max-width: 56ch; color: var(--grau); }
-    .sparte-aktionen { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .start-auch { margin-top: 1.75rem; max-width: 52ch; }
-    .start-auch a { font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; text-decoration-color: var(--rot); }
-    .start-auch a:hover { text-decoration-thickness: 4px; }
-
-    .haken-liste li > span { min-width: 0; }
-    .haken-liste small { display: block; margin-top: 0.2rem; font-size: 0.95rem; color: var(--grau); }
-    .modelle-notiz { margin-top: clamp(2rem, 4vw, 3rem); max-width: 60ch; color: var(--hellgrau); }
-    .modelle-notiz a { color: var(--weiss); font-weight: 700; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
-    .modelle-notiz a:hover { text-decoration-color: var(--rot); }
-
-    /* ── Gebrauchtwagen ── */
-    .unter-titel { font-size: 1.3rem; margin-bottom: 1.25rem; }
-    .ankauf {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
-      margin-top: clamp(3rem, 6vw, 4.5rem);
-      padding-top: clamp(2.5rem, 5vw, 3.5rem);
-      border-top: 3px solid var(--schwarz);
-    }
-    .ankauf-text h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
-    .ankauf-text p { margin-top: 1rem; max-width: 46ch; font-size: 1.125rem; }
-    .ankauf-text .ankauf-oder { color: var(--grau); }
-    .ankauf-text a { color: var(--schwarz); font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; text-decoration-color: var(--rot); }
-    .feld-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
-    .inserate-status { max-width: 52ch; font-size: 1.125rem; color: var(--grau); }
-    .inserate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-    .inserate:empty { display: none; }
-    .inserat { display: flex; flex-direction: column; background: var(--weiss); border: 2px solid var(--schwarz); }
-    .inserat-bild {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: #E4E4E4;
-      border-bottom: 2px solid var(--schwarz);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8A8A8A;
-      overflow: hidden;
-    }
-    .inserat-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .inserat-bild svg { width: 56px; height: 56px; }
-    .inserat-daten { flex: 1; padding: 1.3rem 1.4rem 1.2rem; }
-    .inserat-daten h3 { font-size: 1.2rem; line-height: 1.2; }
-    .inserat-modell { margin-top: 0.3rem; color: var(--grau); }
-    .inserat-daten dl { margin-top: 1rem; }
-    .inserat-daten dl > div {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.5rem 0;
-      border-top: 1px solid var(--linie);
-      font-size: 0.975rem;
-    }
-    .inserat-daten dt { color: var(--grau); }
-    .inserat-daten dd { font-weight: 700; text-align: right; }
-    .inserat-text { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--linie); font-size: 0.975rem; white-space: pre-line; }
-    .inserat-fuss { display: flex; border-top: 2px solid var(--schwarz); }
-    .inserat-fuss .preis {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      min-height: 58px;
-      padding: 0 1.1rem;
-      background: var(--schwarz);
-      color: var(--weiss);
-      font-size: 1.2rem;
-      white-space: nowrap;
-    }
-    .inserat-fuss a {
-      flex: 1.4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 58px;
-      padding: 0.6rem 0.9rem;
-      background: var(--rot);
-      color: var(--weiss);
-      font-weight: 700;
-      line-height: 1.2;
-      text-align: center;
-      text-decoration: none;
-      transition: background-color 0.15s;
-    }
-    .inserat-fuss a:hover { background: #3A3A3A; }
-    .inserat-fuss a:focus-visible { outline-offset: -6px; outline-color: var(--weiss); }
-    .alle-inserate {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      margin-top: 2.5rem;
-      padding-top: 2rem;
-      border-top: 3px solid var(--schwarz);
-    }
-    .alle-inserate p { max-width: 40ch; font-weight: 600; }
-
-    /* ── Kontakt ── */
-    .kontakt { background: var(--hell); }
-    .kontakt-raster {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(2.5rem, 6vw, 5.5rem);
-      align-items: start;
-    }
-    .kontakt-text > p { margin-top: 1rem; max-width: 46ch; font-size: 1.125rem; }
-    .kontakt-aktionen { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
-    .kontakt-aktionen .knopf { min-height: 62px; padding-inline: 2rem; font-size: 1.15rem; }
-    .kontakt-daten { margin-top: 2.25rem; }
-    .kontakt-daten > div {
-      display: grid;
-      grid-template-columns: 8rem minmax(0, 1fr);
-      gap: 1rem;
-      padding: 0.9rem 0;
-      border-top: 1px solid var(--linie);
-    }
-    .kontakt-daten > div:last-child { border-bottom: 1px solid var(--linie); }
-    .kontakt-daten dt { font-weight: 700; }
-
-    .formular { background: var(--weiss); border: 2px solid var(--schwarz); padding: clamp(1.4rem, 3vw, 2.25rem); }
-    .formular h3 { font-size: 1.35rem; margin-bottom: 0.6rem; }
-    .ankauf .formular h3 { margin-bottom: 1.25rem; }
-    .formular > p { color: var(--grau); margin-bottom: 1.5rem; }
-    .feld { margin-bottom: 1.1rem; }
-    .feld label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
-    .feld label small { font-size: inherit; font-weight: 400; color: var(--grau); }
-    .feld input, .feld textarea, .feld select {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      font: inherit;
-      color: var(--schwarz);
-      background: var(--weiss);
-      border: 2px solid var(--schwarz);
-      border-radius: 0;
-    }
-    .feld textarea { min-height: 7rem; resize: vertical; }
-    .feld input:focus-visible, .feld textarea:focus-visible { outline-offset: 0; }
-    .formular .knopf { width: 100%; }
-    .formular .formular-recht { margin: 1rem 0 0; font-size: 0.9rem; }
-
-    /* ── Fußzeile ── */
-    .fuss { background: var(--schwarz); color: var(--weiss); padding-block: 3.5rem 2.5rem; }
-    .fuss-raster { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
-    .fuss-logo img { width: 170px; height: auto; filter: invert(1); }
-    .fuss ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; }
-    .fuss ul a { font-weight: 600; text-decoration: none; }
-    .fuss ul a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
-    .fuss-zeile {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--dunkellinie);
-      color: #BDBDBD;
-      font-size: 0.95rem;
-    }
-    .fuss-zeile p + p { margin-top: 0.5rem; }
-
-    /* ── Leiste zum Anrufen am unteren Rand (nur Handy) ── */
-    .rufleiste { display: none; }
-
-    /* ════ Anpassung an die Bildschirmgröße ════ */
-
-    /* Menü klappt zusammen, sobald es neben dem Logo eng wird */
-    @media (max-width: 1180px) {
-      :root { --kopf: 72px; }
-      .kopf-logo img { height: 54px; }
-      .menue-knopf { display: block; }
-      .menue {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        max-height: calc(100vh - var(--kopf));
-        overflow-y: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 0.5rem var(--seite) 1.25rem;
-        background: var(--weiss);
-        border-bottom: 3px solid var(--schwarz);
-      }
-      .menue.offen { display: flex; }
-      .menue li:nth-child(3) { margin-right: 0; }
-      .menue a:not(.knopf) { padding: 0.95rem 0; font-size: 1.15rem; border-bottom: 1px solid var(--linie); }
-      .menue a:not(.knopf):hover { border-bottom-color: var(--linie); color: var(--rot); }
-      .menue .knopf { margin-top: 1rem; width: 100%; min-height: 54px; }
-    }
-
-    /* Tablet quer und kleine Laptops */
-    @media (max-width: 1100px) {
-      .motoren { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .inserate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .leistung-raster, .kontakt-raster, .teile-raster, .ankauf { grid-template-columns: minmax(0, 1fr); }
-      .foto { max-width: 520px; }
-      .kontakt .formular, .ankauf .formular { max-width: 640px; }
-    }
-
-    /* Tablet hoch */
-    @media (max-width: 960px) {
-      .anzeichen-raster { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "foto" "liste"; grid-template-rows: auto; }
-      .schau { max-width: 520px; }
-    }
-
-    /* Startbereich untereinander, Anruf-Leiste am unteren Rand */
-    @media (max-width: 900px) {
-      .fuss { padding-bottom: calc(2.5rem + 60px); }
-      .start { background: var(--weiss); }
-      .start-raster { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
-      .start-text { padding-inline: var(--seite); }
-      .start-text h1 { font-size: clamp(1.7rem, 8.6vw, 3.2rem); }
-      .start-text h1 span { white-space: normal; }
-      .preisschild { padding: clamp(2.25rem, 6vw, 3.5rem) var(--seite); }
-      .preisschild dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
-      .preisschild dl > div:first-child { border-bottom: 2px solid var(--dunkellinie); }
-      .finder { grid-template-columns: minmax(0, 1fr); }
-
-      .rufleiste {
-        position: fixed;
-        left: 0; right: 0; bottom: 0;
-        z-index: 60;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        border-top: 2px solid var(--weiss);
-      }
-      .rufleiste a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        min-height: 58px;
-        font-weight: 700;
-        font-stretch: 110%;
-        color: var(--weiss);
-        text-decoration: none;
-        background: var(--rot);
-      }
-      .rufleiste a + a { background: var(--schwarz); border-left: 2px solid var(--weiss); }
-      .rufleiste svg { width: 20px; height: 20px; }
-      .rufleiste a:focus-visible { outline-color: var(--weiss); outline-offset: -5px; }
-    }
-
-    @media (max-width: 760px) {
-      .sparte-raster { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-    }
-
-    /* Handy */
-    @media (max-width: 640px) {
-      .abschnitt { padding-block: 3.25rem; }
-      .start-text { padding-block: 2.5rem 2.75rem; }
-      .start-frage { margin-top: 1.25rem; }
-      .kette { height: 48px; background-size: 72px 30px; }
-      .preisschild dl { display: block; }
-      .preisschild dl > div:first-child { border-bottom: 0; }
-      .start-aktionen .knopf, .kontakt-aktionen .knopf, .schaden .knopf, .alle-inserate .knopf, .anzeichen-folge .knopf, .sparte-aktionen, .sparte-aktionen .knopf, .schau-text .knopf { width: 100%; }
-      .inserate { grid-template-columns: minmax(0, 1fr); }
-      .auftrag h3, .auftrag ul { padding-inline: 1.1rem; }
-      .auftrag-preise { grid-template-columns: minmax(0, 1fr); }
-      .auftrag-preise > div { padding-inline: 1.1rem; }
-      .auftrag-preise > div + div { border-left: 0; border-top: 2px solid var(--weiss); }
-      .motoren { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .motor { padding-block: 1.1rem 1.2rem; }
-      .motor:last-child { border-bottom: 4px solid var(--weiss); }
-      .motor summary { position: relative; padding-right: 3.5rem; cursor: pointer; }
-      .motor summary::after {
-        content: '';
-        position: absolute;
-        right: 0.9rem; top: 50%;
-        width: 14px; height: 14px;
-        border-right: 3px solid var(--weiss);
-        border-bottom: 3px solid var(--weiss);
-        transform: translateY(-70%) rotate(45deg);
-      }
-      .motor[open] summary::after { transform: translateY(-25%) rotate(-135deg); }
-      .gewaehr { margin-top: 1.75rem; }
-      .sparte-fuss { padding: 1.25rem 1.1rem; }
-      .variante { padding: 1.2rem 1.1rem 1.25rem; }
-      .kontakt-daten > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
-      .fuss-raster { flex-direction: column; align-items: flex-start; }
-      .fuss ul { gap: 0.9rem 1.5rem; }
-    }
-
-    /* Sehr schmale Handys */
-    @media (max-width: 380px) {
-      .feld-paar { grid-template-columns: minmax(0, 1fr); }
-      .schau-reiter button { font-size: 0.9rem; }
-      .chip { min-width: 3.3rem; padding-inline: 0.6rem; }
-    }
-
-    /* Handy quer: Kopfleiste scrollt mit, damit mehr Platz für den Inhalt bleibt */
-    @media (max-height: 520px) and (max-width: 960px) {
-      .kopf { position: static; }
-      html { scroll-padding-top: 0.5rem; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      @media (max-width: 640px) { @keyframes kette-lauf { to { background-position: -72px center; } } }
-    }
-  </style>
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-<!--
-  ════════════════════════════════════════════════════════════════
-  NOCH OFFEN (mit Strg+F suchen)
-
-  Fahrzeuge und der Link zur mobile.de-Händlerseite werden im Dashboard gepflegt: admin.html
-
-  Telefonnummer ändern: nach 491716416249 suchen (steht nur in den Links, nicht sichtbar im Text).
-  Preise ändern: nach 1.400 und 1.800 suchen (stehen jeweils an mehreren Stellen).
-  ════════════════════════════════════════════════════════════════
--->
-
-<!-- ═══ KOPFLEISTE ═══ -->
+<!-- ═══ KOPFLEISTE (auf allen Seiten gleich) ═══ -->
 <header class="kopf">
   <div class="innen kopf-innen">
     <nav aria-label="Hauptmenü" style="display:contents">
       <ul class="menue" id="menue">
-        <li><a href="#anzeichen">Steuerkette</a></li>
-        <li><a href="#einlasskanaele">Einlasskanäle</a></li>
-        <li><a href="#zahnriemen">Zahnriemen</a></li>
-        <li><a href="#gebrauchtwagen">Gebrauchtwagen</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="steuerkettenwechsel.html">Steuerkette</a></li>
+        <li><a href="einlasskanal-reinigung.html">Einlasskanäle</a></li>
+        <li><a href="zahnriemenwechsel.html">Zahnriemen</a></li>
+        <li><a href="gebrauchtwagen.html">Gebrauchtwagen</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
         <li><a class="knopf knopf-rot" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a></li>
       </ul>
     </nav>
-    <a class="kopf-logo" href="#start" aria-label="SZ-Autohandel, zum Seitenanfang">
+    <a class="kopf-logo" href="index.html" aria-label="SZ-Autohandel, zur Startseite">
       <img src="assets/logo.png" alt="SZ-Autohandel" width="520" height="321">
     </a>
     <button class="menue-knopf" id="menueKnopf" type="button" aria-controls="menue" aria-expanded="false" aria-label="Menü öffnen">
@@ -864,29 +52,28 @@
   </div>
 </header>
 
-<main>
+<main id="inhalt">
 
-<!-- ═══ START ═══ -->
-<section class="start" id="start">
+<!-- ═══ EINSTIEG ═══ -->
+<section class="start start-seite" id="start">
   <div class="innen start-raster">
     <div class="start-text">
       <h1>
-        <span>Steuerketten&shy;wechsel</span>
-        <span>für BMW</span>
+        <span>Auf BMW spezialisiert.</span>
+        <span>Im Raum Osnabrück.</span>
       </h1>
-      <p class="start-frage">Ihre Steuerkette rasselt? Warten Sie nicht, bis aus einem kleinen Problem ein teurer Motorschaden wird.</p>
-      <p class="start-fliess">Wir sind auf BMW spezialisiert, vor allem auf die Motoren N47, N57, B47 und B57, und wechseln die Steuerkette fachgerecht zum Komplettpreis. Weitere Motoren und Modelle auf Anfrage. Im Raum Osnabrück.</p>
+      <p class="start-frage">Steuerkettenwechsel, Einlasskanal-Reinigung und Zahnriemenwechsel zu transparenten Preisen.</p>
+      <p class="start-fliess">Dazu Gebrauchtwagen mit Verkauf und Ankauf. Weitere Leistungen und Modelle auf Anfrage.</p>
       <div class="start-aktionen">
         <a class="knopf knopf-rot" href="tel:+491716416249">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           Anrufen
         </a>
-        <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Steuerkettenwechsel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
+        <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
       </div>
-      <p class="start-auch">Außerdem bei uns: <a href="#einlasskanaele">Einlasskanal-Reinigung</a>, <a href="#zahnriemen">Zahnriemenwechsel für VW, Audi, SEAT und Skoda</a> und <a href="#gebrauchtwagen">Gebrauchtwagen</a>.</p>
     </div>
     <aside class="preisschild dunkel" aria-labelledby="preisschild-titel">
-      <h2 id="preisschild-titel">Komplettpreise</h2>
+      <h2 id="preisschild-titel">Steuerkettenwechsel für BMW</h2>
       <dl>
         <div>
           <dt>4-Zylinder, 2.0 Liter <span>Motoren N47 und B47</span></dt>
@@ -898,7 +85,7 @@
         </div>
       </dl>
       <p>Inklusive 19&nbsp;% MwSt., für Fahrzeuge ohne xDrive. Mit Ersatzteilen in Erstausrüsterqualität. Weitere Motoren auf Anfrage.</p>
-      <a href="#leistung">Was im Preis enthalten ist</a>
+      <a href="steuerkettenwechsel.html">Zum Steuerkettenwechsel</a>
     </aside>
   </div>
 </section>
@@ -906,509 +93,87 @@
 <div class="kette" aria-hidden="true"></div>
 
 
-<!-- ═══ ANZEICHEN ═══ -->
-<section class="abschnitt" id="anzeichen">
-  <div class="innen anzeichen-raster">
-    <div class="anzeichen-text">
-      <h2>Typische Anzeichen einer verschlissenen Steuerkette</h2>
-      <p>Eine Steuerkette längt sich mit der Zeit und kann dann zu Motorproblemen führen. Drei Videos aus unserer Werkstatt zeigen das: Erst hört man das Rasseln, dann sieht man die lose Kette im Motor, zum Schluss läuft der Motor mit neuer Kette.</p>
-    </div>
-    <!-- Bildfolge: zwei Videos und ein Foto. Die Dateien liegen im Ordner assets. -->
-    <div class="schau" id="schau">
-      <!-- Reiter: data-ziel = Nummer der Aufnahme dieses Schritts (Zählung beginnt bei 0) -->
-      <div class="schau-reiter" hidden>
-        <button type="button" data-ziel="0" aria-current="true">1. Hören</button>
-        <button type="button" data-ziel="1" aria-current="false">2. Sehen</button>
-        <button type="button" data-ziel="2" aria-current="false">3. Ergebnis</button>
-      </div>
-      <div class="schau-buehne">
-        <div class="schau-spur" tabindex="0" role="group" aria-label="Drei Videos aus der Werkstatt. Mit den Pfeiltasten blättern.">
-
-          <div class="schau-bild" data-schritt="0">
-            <div class="schau-medium">
-              <video src="assets/motor-aussen.mp4" poster="assets/poster-aussen.jpg" controls playsinline preload="none" aria-label="Video: Motor von außen mit rasselnder Steuerkette"></video>
-              <button class="schau-play" type="button" aria-label="Video mit Ton abspielen" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></button>
-            </div>
-            <div class="schau-text">
-              <p><strong>So klingt eine verschlissene Steuerkette</strong>Motor von außen: Das Rasseln ist deutlich zu hören. Bitte mit Ton abspielen.</p>
-              <button class="knopf knopf-schwarz schau-naechster" type="button" data-ziel="1" hidden>Weiter: Blick in den Motor</button>
-            </div>
-          </div>
-
-          <div class="schau-bild" data-schritt="1">
-            <div class="schau-medium">
-              <video src="assets/motor-innen.mp4" poster="assets/poster-innen.jpg" controls playsinline loop preload="none" aria-label="Video: geöffneter Motor mit loser Steuerkette"></video>
-              <button class="schau-play" type="button" aria-label="Video abspielen" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></button>
-            </div>
-            <div class="schau-text">
-              <p><strong>So lose sitzt die Kette im Motor</strong>Blick in den geöffneten Motor: Die gelängte Kette hat sichtbar Spiel.</p>
-              <button class="knopf knopf-schwarz schau-naechster" type="button" data-ziel="2" hidden>Weiter: nach dem Wechsel</button>
-            </div>
-          </div>
-
-          <div class="schau-bild" data-schritt="2">
-            <div class="schau-medium">
-              <video src="assets/motor-nachher.mp4" poster="assets/poster-nachher.jpg" controls playsinline preload="none" style="object-position: 50% 62%" aria-label="Video: laufender Motor nach dem Steuerkettenwechsel"></video>
-              <button class="schau-play" type="button" aria-label="Video mit Ton abspielen" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg></button>
-            </div>
-            <div class="schau-text">
-              <p><strong>So klingt der Motor nach dem Wechsel</strong>Mit neuer Steuerkette. Bitte mit Ton abspielen.</p>
-              <button class="knopf knopf-linie schau-naechster" type="button" data-ziel="0" hidden>Noch einmal von vorn</button>
-            </div>
-          </div>
-
-        </div>
-        <div class="schau-ueber">
-          <button class="schau-pfeil schau-zurueck" type="button" aria-label="Vorheriges Video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
-          <button class="schau-pfeil schau-weiter" type="button" aria-label="Nächstes Video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
-          <span class="schau-zaehler" hidden></span>
-        </div>
-      </div>
-    </div>
-    <div class="anzeichen-folge">
-      <h3>Daran erkennen Sie es</h3>
-      <ul class="anzeichen-liste">
-        <li>Rasselnde oder schleifende Geräusche, besonders beim Kaltstart</li>
-        <li>Unruhiger Motorlauf</li>
-        <li>Leistungsverlust</li>
-        <li>Motorkontrollleuchte leuchtet</li>
-        <li>Auffällige Geräusche aus dem Steuerkettenbereich</li>
-      </ul>
-      <p>Kommt Ihnen eines davon bekannt vor? Dann lassen Sie die Steuerkette prüfen, bevor sie reißt oder überspringt.</p>
-      <a class="knopf knopf-schwarz" href="#kontakt">Termin vereinbaren</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ LEISTUNG UND PREISE ═══ -->
-<section class="abschnitt leistung" id="leistung">
-  <div class="innen leistung-raster">
-    <div class="leistung-text">
-      <h2>Das steckt im Komplettpreis</h2>
-      <p>Ein fachgerechter Steuerkettenwechsel mit umfangreichem Leistungsumfang, zu transparenten Komplettpreisen.</p>
-      <p class="gewaehr">
-        <strong class="breit">12 Monate Gewährleistung</strong>
-        <span>auf unsere durchgeführten Reparaturarbeiten</span>
-      </p>
-    </div>
-
-    <div>
-      <div class="auftrag">
-        <h3>Leistungsumfang</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung des Steuerkettenkomplettsatzes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung des Ölpumpen-Kettensatzes inklusive Zahnrad</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung der Ventildeckeldichtung</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung der Ölwannendichtung</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Neues Motoröl inklusive Ölfilter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung der Kupferringe und Schrauben der Injektoren</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fehlerspeicherabfrage</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Abschließende Probefahrt und Fahrzeugübergabe</li>
-        </ul>
-        <dl class="auftrag-preise">
-          <div>
-            <dt>N47 / B47 <span>4-Zylinder, 2.0 Liter</span></dt>
-            <dd class="breit">ab 1.400&nbsp;€</dd>
-          </div>
-          <div>
-            <dt>N57 / B57 <span>6-Zylinder, 3.0 Liter</span></dt>
-            <dd class="breit">ab 1.800&nbsp;€</dd>
-          </div>
-        </dl>
-      </div>
-      <p class="auftrag-fuss">Preise inklusive 19&nbsp;% MwSt. Gültig für Fahrzeuge ohne xDrive. Der tatsächliche Preis richtet sich nach Motorvariante und Fahrzeugmodell. Verbaut werden standardmäßig Ersatzteile in Erstausrüsterqualität, inklusive 12&nbsp;Monaten Gewährleistung. Originalteile (OE) gibt es auf Nachfrage gegen Aufpreis. Weitere Motoren und Modelle auf Anfrage.</p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ BAUTEILE ═══ -->
-<section class="abschnitt" id="bauteile">
-  <div class="innen teile-raster">
-    <div class="teile-text">
-      <h2>Instandsetzung mit neuen Bauteilen</h2>
-      <p>Standardmäßig verbauen wir Ersatzteile in Erstausrüsterqualität. Auf Nachfrage und gegen Aufpreis verbauen wir auch Originalteile.</p>
-      <dl>
-        <div>
-          <dt class="breit">Erstausrüsterqualität</dt>
-          <dd>Unser Standard, im Komplettpreis enthalten. Inklusive 12&nbsp;Monaten Gewährleistung.</dd>
-        </div>
-        <div>
-          <dt class="breit">Originalteile (OE)</dt>
-          <dd>Auf Nachfrage und gegen Aufpreis.</dd>
-        </div>
-      </dl>
-    </div>
-    <figure class="foto">
-      <img src="assets/trieb.jpg" alt="Geöffneter BMW-Motor mit neuen Steuerketten, Gleitschienen und Kettenspanner." width="880" height="1100" loading="lazy">
-      <figcaption><strong>Aus unserer Werkstatt</strong>Steuerkettentrieb nach der Instandsetzung mit neuen Bauteilen.</figcaption>
-    </figure>
-  </div>
-</section>
-
-
-<!-- ═══ STEUERKETTENSCHADEN ═══ -->
-<section class="schaden">
-  <div class="innen schaden-raster">
-    <div>
-      <h2>Kette schon gerissen oder über&shy;gesprungen?</h2>
-      <p>Auch bei einem Steuerkettenschaden helfen wir. Wir erstellen Ihnen gern ein individuelles Angebot für die Instandsetzung. Eine Fahrzeugabholung ist nach Absprache möglich.</p>
-    </div>
-    <a class="knopf knopf-schwarz" href="#kontakt">Angebot anfragen</a>
-  </div>
-</section>
-
-
-<!-- ═══ MODELLE ═══ -->
-<section class="abschnitt modelle dunkel" id="modelle">
+<!-- ═══ LEISTUNGEN ═══ -->
+<section class="abschnitt" id="leistungen">
   <div class="innen">
     <div class="abschnitt-kopf">
-      <h2>Passt Ihr BMW?</h2>
-      <p id="modelle-einleitung">Diese Baureihen und Karosserien betreuen wir, sortiert nach Motor.</p>
+      <h2>Unsere Leistungen</h2>
     </div>
-
-    <!-- Auswahlhilfe: wird automatisch aus den vier Listen darunter aufgebaut -->
-    <div class="finder" id="finder" hidden>
-      <div class="finder-wahl">
-        <div class="finder-schritt">
-          <h3 id="finder-t1">1. Baureihe wählen</h3>
-          <div class="chips" id="finderReihen" role="group" aria-labelledby="finder-t1"></div>
+    <div class="kacheln">
+      <a class="kachel kachel-haupt" href="steuerkettenwechsel.html">
+        <div class="kachel-inhalt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="12" height="8" rx="4"/><rect x="10" y="8" width="12" height="8" rx="4"/></svg>
+          <h3>Steuerketten&shy;wechsel</h3>
+          <p>Für BMW, vor allem die Motoren N47, N57, B47 und B57. Komplettpreise ab 1.400&nbsp;€ inklusive MwSt., 12&nbsp;Monate Gewährleistung.</p>
         </div>
-        <div class="finder-schritt">
-          <h3 id="finder-t2">2. Karosserie wählen</h3>
-          <div class="chips" id="finderCodes" role="group" aria-labelledby="finder-t2"></div>
-          <p id="finderCodesLeer">Wählen Sie zuerst die Baureihe.</p>
+        <div class="kachel-fuss">Zum Steuerkettenwechsel<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></div>
+      </a>
+      <a class="kachel" href="einlasskanal-reinigung.html">
+        <div class="kachel-inhalt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+          <h3>Einlasskanal-Reinigung</h3>
+          <p>Strahlen mit Walnussgranulat gegen Ruß- und Ölkohleablagerungen im Ansaugtrakt und an den Einlassventilen.</p>
         </div>
-      </div>
-      <div class="finder-ergebnis" id="finderErgebnis" aria-live="polite">
-        <p class="finder-leer">Wählen Sie Baureihe und Karosserie. Hier steht dann, welcher Motor infrage kommt und was der Wechsel kostet.</p>
-      </div>
+        <div class="kachel-fuss">Zur Einlasskanal-Reinigung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></div>
+      </a>
+      <a class="kachel" href="zahnriemenwechsel.html">
+        <div class="kachel-inhalt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="12" r="4.5"/><circle cx="18.5" cy="12" r="2.5"/><path d="M7 7.5l11.5 2M7 16.5l11.5-2"/></svg>
+          <h3>Zahnriemen&shy;wechsel</h3>
+          <p>Für VW, Audi, SEAT und Skoda. Im Komplettsatz mit Wasserpumpe, auf Wunsch mit Ölpumpen-Zahnriemen.</p>
+        </div>
+        <div class="kachel-fuss">Zum Zahnriemenwechsel<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></div>
+      </a>
+      <a class="kachel" href="gebrauchtwagen.html">
+        <div class="kachel-inhalt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13v4a1 1 0 0 0 1 1h1m14 0h1a1 1 0 0 0 1-1v-4H3"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/><path d="M8.5 18h7"/></svg>
+          <h3>Gebraucht&shy;wagen</h3>
+          <p>Aktuelle Inserate ansehen oder das eigene Fahrzeug zum Ankauf anbieten.</p>
+        </div>
+        <div class="kachel-fuss">Zu den Gebrauchtwagen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></div>
+      </a>
     </div>
-
-    <h3 class="motoren-titel">Alle Modelle nach Motor</h3>
-    <div class="motoren">
-
-      <details class="motor" data-motor="N47" data-hubraum="4-Zylinder, 2.0 Liter" data-preis="1.400">
-        <summary>
-          <h4>N47</h4>
-          <p>4-Zylinder, 2.0 Liter<br><strong>ab 1.400&nbsp;€</strong></p>
-        </summary>
-        <dl>
-          <div><dt>1er</dt><dd>E81, E82, E87, E88, F20, F21</dd></div>
-          <div><dt>2er</dt><dd>F22, F23</dd></div>
-          <div><dt>3er</dt><dd>E90, E91, E92, E93, F30, F31, F34</dd></div>
-          <div><dt>4er</dt><dd>F32, F33, F36</dd></div>
-          <div><dt>5er</dt><dd>F10, F11</dd></div>
-          <div><dt>X1</dt><dd>E84</dd></div>
-          <div><dt>X3</dt><dd>F25</dd></div>
-        </dl>
-      </details>
-
-      <details class="motor" data-motor="N57" data-hubraum="6-Zylinder, 3.0 Liter" data-preis="1.800">
-        <summary>
-          <h4>N57</h4>
-          <p>6-Zylinder, 3.0 Liter<br><strong>ab 1.800&nbsp;€</strong></p>
-        </summary>
-        <dl>
-          <div><dt>3er</dt><dd>E90, E91, E92, E93, F30, F31, F34</dd></div>
-          <div><dt>4er</dt><dd>F32, F33, F36</dd></div>
-          <div><dt>5er</dt><dd>F07, F10, F11</dd></div>
-          <div><dt>6er</dt><dd>F06, F12, F13</dd></div>
-          <div><dt>7er</dt><dd>F01, F02, F04</dd></div>
-          <div><dt>X3</dt><dd>F25</dd></div>
-          <div><dt>X4</dt><dd>F26</dd></div>
-          <div><dt>X5</dt><dd>E70, F15</dd></div>
-          <div><dt>X6</dt><dd>E71, F16</dd></div>
-        </dl>
-      </details>
-
-      <details class="motor" data-motor="B47" data-hubraum="4-Zylinder, 2.0 Liter" data-preis="1.400">
-        <summary>
-          <h4>B47</h4>
-          <p>4-Zylinder, 2.0 Liter<br><strong>ab 1.400&nbsp;€</strong></p>
-        </summary>
-        <dl>
-          <div><dt>1er</dt><dd>F20, F21, F40</dd></div>
-          <div><dt>2er</dt><dd>F22, F23, F44, F45, F46</dd></div>
-          <div><dt>3er</dt><dd>F30, F31, G20, G21</dd></div>
-          <div><dt>4er</dt><dd>F32, F33, F36, G22, G23, G26</dd></div>
-          <div><dt>5er</dt><dd>G30, G31</dd></div>
-          <div><dt>X1</dt><dd>F48</dd></div>
-          <div><dt>X2</dt><dd>F39</dd></div>
-          <div><dt>X3</dt><dd>G01</dd></div>
-          <div><dt>X4</dt><dd>G02</dd></div>
-        </dl>
-      </details>
-
-      <details class="motor" data-motor="B57" data-hubraum="6-Zylinder, 3.0 Liter" data-preis="1.800">
-        <summary>
-          <h4>B57</h4>
-          <p>6-Zylinder, 3.0 Liter<br><strong>ab 1.800&nbsp;€</strong></p>
-        </summary>
-        <dl>
-          <div><dt>3er</dt><dd>G20, G21</dd></div>
-          <div><dt>4er</dt><dd>G22, G23, G26</dd></div>
-          <div><dt>5er</dt><dd>G30, G31</dd></div>
-          <div><dt>6er</dt><dd>G32</dd></div>
-          <div><dt>7er</dt><dd>G11, G12</dd></div>
-          <div><dt>X3</dt><dd>G01</dd></div>
-          <div><dt>X4</dt><dd>G02</dd></div>
-          <div><dt>X5</dt><dd>F15, G05</dd></div>
-          <div><dt>X6</dt><dd>F16, G06</dd></div>
-          <div><dt>X7</dt><dd>G07</dd></div>
-        </dl>
-      </details>
-
-    </div>
-    <p class="modelle-notiz">Ihr Motor oder Modell ist nicht dabei? Weitere BMW-Motoren und andere Fahrzeuge sind auf Anfrage möglich. <a href="#kontakt">Fragen Sie einfach an.</a></p>
+    <p class="kacheln-notiz">Ihr Anliegen ist nicht dabei? Weitere Leistungen und Modelle sind auf Anfrage möglich.</p>
   </div>
 </section>
 
 
-<!-- ═══ EINLASSKANAL-REINIGUNG ═══ -->
-<section class="abschnitt" id="einlasskanaele">
-  <div class="innen">
-    <div class="sparte-kopf">
-      <h2>Einlasskanal-Reinigung</h2>
-      <p class="gross">Ihr Fahrzeug hat schon eine höhere Laufleistung? Wir reinigen die Einlasskanäle professionell durch Strahlen mit Walnussgranulat.</p>
-      <p class="fliess">Mit zunehmender Laufleistung lagern sich Ruß- und Ölrückstände im Ansaugtrakt und an den Einlassventilen ab. Diese Ablagerungen können den Luftdurchsatz beeinträchtigen und sich negativ auf Motorleistung und Motorlauf auswirken.</p>
-    </div>
-
-    <div class="sparte-raster">
-      <div>
-        <h3>Typische Symptome bei verschmutzten Einlasskanälen</h3>
-        <ul class="punkt-liste">
-          <li>Spürbarer Leistungsverlust</li>
-          <li>Schlechteres Ansprechverhalten</li>
-          <li>Unruhiger Motorlauf</li>
-          <li>Ruckeln beim Beschleunigen</li>
-          <li>Erhöhter Kraftstoffverbrauch</li>
-          <li>Schlechtere Beschleunigung</li>
-          <li>Starke Verrußung im Ansaugtrakt</li>
-          <li>Teilweise Fehlermeldungen im Motorsteuergerät</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Vorteile des Walnussstrahlens</h3>
-        <ul class="haken-liste">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Gründliche Entfernung von Ruß- und Ölkohleablagerungen</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Reinigung der Einlasskanäle und Einlassventile</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Verbesserung des Luftdurchsatzes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Wiederherstellung der ursprünglichen Strömungsverhältnisse</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Vorbeugung gegen zunehmende Ablagerungen</li>
-        </ul>
-        <div class="geeignet">
-          <h3>Geeignet unter anderem für diese BMW-Motoren</h3>
-          <ul class="motor-marken">
-            <li>N47 <span>2.0 Liter</span></li>
-            <li>N57 <span>3.0 Liter</span></li>
-            <li>B47 <span>2.0 Liter</span></li>
-            <li>B57 <span>3.0 Liter</span></li>
-          </ul>
-          <p>Unter anderem verbaut in BMW 1er, 2er, 3er, 4er, 5er, 6er, 7er sowie X1, X3, X4, X5 und X6. Weitere Motoren und Modelle auf Anfrage. Fachgerechte Reinigung mit professioneller Ausrüstung.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="sparte-fuss">
-      <div>
-        <h3>Lohnt sich die Reinigung bei Ihrem Fahrzeug?</h3>
-        <p>Schreiben Sie uns Fahrzeugmodell, Baujahr, Motorisierung und Kilometerstand. Wir erstellen Ihnen gern ein unverbindliches Angebot. Termine nach Vereinbarung.</p>
-      </div>
-      <div class="sparte-aktionen">
-        <a class="knopf knopf-schwarz" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Einlasskanal-Reinigung.%0AFahrzeugmodell%3A%20%0ABaujahr%3A%20%0AMotorisierung%3A%20%0AKilometerstand%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
-        <a class="knopf knopf-linie" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ ZAHNRIEMENWECHSEL ═══ -->
-<section class="abschnitt sparte-hell" id="zahnriemen">
-  <div class="innen">
-    <div class="sparte-kopf">
-      <h2>Zahnriemen&shy;wechsel für VW, Audi, SEAT und Skoda</h2>
-      <p class="gross">Ihr Zahnriemen hat schon eine höhere Laufleistung? Dann sollten Sie den Wechsel nicht aufschieben.</p>
-      <p class="fliess">Für Fahrzeuge der VAG-Gruppe bieten wir zwei Varianten an.</p>
-    </div>
-
-    <div class="sparte-raster">
-      <div class="variante">
-        <h3>Zahnriemenwechsel</h3>
-        <ul class="haken-liste">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Erneuerung des Zahnriemens im Komplettsatz<small>Mit allen Umlenkrollen, der Wasserpumpe sowie allen benötigten Dichtungen und Schrauben</small></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Austausch des Kühlmittels</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fehlerspeicherabfrage</li>
-        </ul>
-      </div>
-      <div class="variante">
-        <h3>Zahnriemenwechsel mit Ölpumpen-Zahnriemen</h3>
-        <ul class="haken-liste">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Erneuerung des Zahnriemens im Komplettsatz<small>Mit allen Umlenkrollen, der Wasserpumpe sowie allen benötigten Dichtungen und Schrauben</small></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Zusätzlicher Wechsel des Ölpumpen-Zahnriemens</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Erneuerung des Dichtflansches (riemenscheibenseitig)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Motorölwechsel inklusive Ölfilter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Austausch des Kühlmittels</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fehlerspeicherabfrage</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="sparte-grund">
-      <h3>Warum der Ölpumpen-Zahnriemen wichtig ist</h3>
-      <p>Bei Motoren mit einem Zahnriemen im Ölbad, der die Ölpumpe antreibt, kann sich das Riemenmaterial mit zunehmender Laufleistung ablösen. Die Rückstände können das Ölansaugsieb verstopfen und die Ölversorgung beeinträchtigen. Dadurch droht ein schleichender Motorschaden, der im schlimmsten Fall zu erheblichen Folgeschäden führt. Auch undichte Dichtflansche können zum Problem werden.</p>
-      <p class="zusatz">Mit Gewährleistung auf die durchgeführte Reparatur. Weitere Modelle auf Anfrage.</p>
-    </div>
-
-    <div class="sparte-fuss">
-      <div>
-        <h3>Interesse an einem Zahnriemenwechsel?</h3>
-        <p>Gern erstellen wir Ihnen ein unverbindliches Angebot für Ihr Fahrzeug. Schreiben Sie uns eine Nachricht oder rufen Sie an.</p>
-      </div>
-      <div class="sparte-aktionen">
-        <a class="knopf knopf-schwarz" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Zahnriemenwechsel.%0AFahrzeug%3A%20%0ABaujahr%3A%20%0AKilometerstand%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Per WhatsApp anfragen</a>
-        <a class="knopf knopf-linie" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ GEBRAUCHTWAGEN ═══ -->
-<section class="abschnitt" id="gebrauchtwagen">
-  <div class="innen">
-    <div class="abschnitt-kopf">
-      <h2>Gebraucht&shy;wagen</h2>
-      <p>Wir verkaufen Gebrauchtwagen und kaufen Fahrzeuge an.</p>
-    </div>
-
-    <h3 class="unter-titel">Aktuelle Inserate</h3>
-    <!-- Die Fahrzeuge kommen aus der Datenbank und werden im Dashboard (admin.html) gepflegt. -->
-    <p class="inserate-status" id="inserateStatus" hidden></p>
-    <noscript><p class="inserate-status">Welche Fahrzeuge wir gerade anbieten, erfahren Sie auf Anfrage.</p></noscript>
-    <div class="inserate" id="inserate"></div>
-    <div class="alle-inserate" id="alleInserate" hidden>
-      <p>Der komplette aktuelle Bestand steht auf unserer Händlerseite bei mobile.de.</p>
-      <a class="knopf knopf-schwarz" id="haendlerLink" href="#" target="_blank" rel="noopener">Alle Fahrzeuge auf mobile.de ansehen</a>
-    </div>
-
-    <!-- Ankauf: Das Formular öffnet WhatsApp mit vorbereitetem Text. -->
-    <div class="ankauf" id="ankauf">
-      <div class="ankauf-text">
-        <h3>Wir kaufen auch Ihr Auto</h3>
-        <p>Sie möchten Ihr Fahrzeug verkaufen? Tragen Sie die wichtigsten Daten ein und schicken Sie uns die Anfrage per WhatsApp. Wir melden uns bei Ihnen.</p>
-        <p class="ankauf-oder">Lieber direkt sprechen? <a href="tel:+491716416249">Rufen Sie an.</a></p>
-      </div>
-      <form class="formular" id="ankaufFormular" action="https://wa.me/491716416249" method="GET" target="_blank">
-        <h3>Fahrzeug zum Ankauf anbieten</h3>
-        <div class="feld">
-          <label for="k-auto">Marke und Modell</label>
-          <input type="text" id="k-auto" placeholder="z. B. BMW 320d Touring" required>
-        </div>
-        <div class="feld-paar">
-          <div class="feld">
-            <label for="k-ez">Erstzulassung</label>
-            <input type="text" id="k-ez" inputmode="numeric" placeholder="MM/JJJJ" required>
-          </div>
-          <div class="feld">
-            <label for="k-km">Kilometerstand</label>
-            <input type="text" id="k-km" inputmode="numeric" placeholder="z. B. 185000" required>
-          </div>
-        </div>
-        <div class="feld">
-          <label for="k-zustand">Zustand und Besonderheiten <small>(optional)</small></label>
-          <textarea id="k-zustand" name="text" placeholder="z. B. TÜV bis 05/2027, bekannte Mängel, Ausstattung"></textarea>
-        </div>
-        <div class="feld">
-          <label for="k-preis">Preisvorstellung <small>(optional)</small></label>
-          <input type="text" id="k-preis" inputmode="numeric" placeholder="z. B. 9500 €">
-        </div>
-        <div class="feld">
-          <label for="k-name">Ihr Name</label>
-          <input type="text" id="k-name" autocomplete="name" required>
-        </div>
-        <button class="knopf knopf-rot" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Fahrzeug per WhatsApp anbieten</button>
-        <p class="formular-recht">Gesendet wird erst, wenn Sie in WhatsApp auf Senden tippen. Fotos vom Fahrzeug können Sie dort direkt mitschicken.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ KONTAKT ═══ -->
-<section class="abschnitt kontakt" id="kontakt">
+<!-- ═══ KONTAKT UND ANFAHRT ═══ -->
+<section class="abschnitt kontakt" id="anfahrt">
   <div class="innen kontakt-raster">
     <div class="kontakt-text">
-      <h2>Kontakt und Termin&shy;vereinbarung</h2>
-      <p>Für individuelle Angebote oder Fragen können Sie uns jederzeit kontaktieren. Fragen Sie unverbindlich an und vereinbaren Sie einen Termin.</p>
-
+      <h2>So erreichen Sie uns</h2>
+      <p>Termine vergeben wir nach Vereinbarung. Rufen Sie an oder schreiben Sie uns per WhatsApp.</p>
       <div class="kontakt-aktionen">
         <a class="knopf knopf-rot" href="tel:+491716416249"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Anrufen</a>
-        <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Steuerkettenwechsel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp schreiben</a>
+        <a class="knopf knopf-linie" href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp schreiben</a>
       </div>
-
-      <dl class="kontakt-daten">
-        <div><dt>Betrieb</dt><dd>SZ-Autohandel GbR</dd></div>
-        <div><dt>Adresse</dt><dd>Im Reetern 2<br>49596 Gehrde</dd></div>
-        <div><dt>Termine</dt><dd>Nach Vereinbarung</dd></div>
-        <div><dt>Abholung</dt><dd>Fahrzeugabholung nach Absprache möglich</dd></div>
-      </dl>
     </div>
-
-    <!-- Die Anfrage öffnet WhatsApp mit vorbereitetem Text. Es ist kein weiterer Dienst nötig. -->
-    <form class="formular" id="formular" action="https://wa.me/491716416249" method="GET" target="_blank">
-      <h3>Anfrage per WhatsApp</h3>
-      <p>Füllen Sie die Felder aus. WhatsApp öffnet sich mit Ihrer fertigen Nachricht.</p>
-      <div class="feld">
-        <label for="f-thema">Worum geht es?</label>
-        <select id="f-thema">
-          <option>Steuerkettenwechsel</option>
-          <option>Einlasskanal-Reinigung</option>
-          <option>Zahnriemenwechsel (VW, Audi, SEAT, Skoda)</option>
-          <option>Gebrauchtwagen kaufen</option>
-          <option>Fahrzeug verkaufen</option>
-          <option>Etwas anderes</option>
-        </select>
-      </div>
-      <div class="feld">
-        <label for="f-name">Name</label>
-        <input type="text" id="f-name" autocomplete="name" required>
-      </div>
-      <div class="feld">
-        <label for="f-auto">Fahrzeug</label>
-        <input type="text" id="f-auto" placeholder="z. B. BMW 320d F30, Baujahr 2014" required>
-      </div>
-      <div class="feld">
-        <label for="f-km">Kilometerstand <small>(optional)</small></label>
-        <input type="text" id="f-km" inputmode="numeric">
-      </div>
-      <div class="feld">
-        <label for="f-text">Ihr Anliegen <small>(optional)</small></label>
-        <textarea id="f-text" name="text" placeholder="z. B. Rasseln beim Kaltstart, Terminwunsch"></textarea>
-      </div>
-      <button class="knopf knopf-rot" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>Anfrage in WhatsApp öffnen</button>
-      <p class="formular-recht">Gesendet wird erst, wenn Sie in WhatsApp auf Senden tippen. Auf dieser Website wird nichts gespeichert.</p>
-    </form>
+    <dl class="kontakt-daten" style="margin-top:0">
+      <div><dt>Betrieb</dt><dd>SZ-Autohandel GbR</dd></div>
+      <div><dt>Adresse</dt><dd>Im Reetern 2<br>49596 Gehrde<br><a href="https://www.google.com/maps/dir/?api=1&destination=Im%20Reetern%202%2C%2049596%20Gehrde" target="_blank" rel="noopener">Route in Google Maps planen</a></dd></div>
+      <div><dt>Termine</dt><dd>Nach Vereinbarung</dd></div>
+      <div><dt>Abholung</dt><dd>Fahrzeugabholung nach Absprache möglich</dd></div>
+      <div><dt>Anfrage</dt><dd><a href="kontakt.html">Zum Anfrageformular</a></dd></div>
+    </dl>
   </div>
 </section>
 
 </main>
 
-<!-- ═══ FUSSZEILE ═══ -->
+<!-- ═══ FUSSZEILE (auf allen Seiten gleich) ═══ -->
 <footer class="fuss dunkel">
   <div class="innen">
     <div class="fuss-raster">
-      <a class="fuss-logo" href="#start" aria-label="SZ-Autohandel, zum Seitenanfang">
+      <a class="fuss-logo" href="index.html" aria-label="SZ-Autohandel, zur Startseite">
         <img src="assets/logo.png" alt="SZ-Autohandel" width="520" height="321">
       </a>
       <ul>
-        <li><a href="#anzeichen">Steuerkette</a></li>
-        <li><a href="#einlasskanaele">Einlasskanäle</a></li>
-        <li><a href="#zahnriemen">Zahnriemen</a></li>
-        <li><a href="#gebrauchtwagen">Gebrauchtwagen</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="steuerkettenwechsel.html">Steuerkette</a></li>
+        <li><a href="einlasskanal-reinigung.html">Einlasskanäle</a></li>
+        <li><a href="zahnriemenwechsel.html">Zahnriemen</a></li>
+        <li><a href="gebrauchtwagen.html">Gebrauchtwagen</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
       </ul>
@@ -1420,322 +185,17 @@
   </div>
 </footer>
 
-<!-- Leiste am unteren Bildschirmrand, nur auf dem Handy sichtbar -->
+<!-- Leiste am unteren Bildschirmrand, nur auf Handy und Tablet sichtbar -->
 <div class="rufleiste">
   <a href="tel:+491716416249">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     Anrufen
   </a>
-  <a href="https://wa.me/491716416249?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Steuerkettenwechsel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp</a>
+  <a href="https://wa.me/491716416249?text=Hallo%2C%20ich%20habe%20eine%20Anfrage." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>WhatsApp</a>
 </div>
 
 <script src="config.js"></script>
-<script>
-  var WHATSAPP = 'https://wa.me/491716416249?text=';
-  var CHAT_SYMBOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.5h8M8 12h5"/></svg>';
-
-  // ── Menü auf dem Handy öffnen und schließen ──
-  var menue = document.getElementById('menue');
-  var menueKnopf = document.getElementById('menueKnopf');
-  function menueSetzen(offen) {
-    menue.classList.toggle('offen', offen);
-    menueKnopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
-    menueKnopf.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
-  }
-  menueKnopf.addEventListener('click', function () {
-    menueSetzen(!menue.classList.contains('offen'));
-  });
-  menue.addEventListener('click', function (e) {
-    if (e.target.closest('a')) menueSetzen(false);
-  });
-
-  // ── Bildfolge bei den Anzeichen ──
-  (function () {
-    var schau = document.getElementById('schau');
-    var spur = schau.querySelector('.schau-spur');
-    var bilder = schau.querySelectorAll('.schau-bild');
-    var reiter = schau.querySelectorAll('.schau-reiter button');
-    var zurueck = schau.querySelector('.schau-zurueck');
-    var weiter = schau.querySelector('.schau-weiter');
-    var zaehler = schau.querySelector('.schau-zaehler');
-    var sanft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var aktuell = 0;
-    var warten;
-
-    // Großer Startknopf auf den Videos
-    schau.querySelectorAll('video').forEach(function (video) {
-      var start = video.parentNode.querySelector('.schau-play');
-      start.hidden = false;
-      start.addEventListener('click', function () { video.muted = false; video.play(); });
-      video.addEventListener('play', function () { start.hidden = true; });
-      video.addEventListener('ended', function () { start.hidden = false; });
-    });
-
-    function markiere(i) {
-      aktuell = i;
-      var schritt = bilder[i].dataset.schritt;
-      reiter.forEach(function (r, n) { r.setAttribute('aria-current', String(n) === schritt ? 'true' : 'false'); });
-      zurueck.hidden = i === 0;
-      weiter.hidden = i === bilder.length - 1;
-      zaehler.textContent = (i + 1) + ' / ' + bilder.length;
-      zaehler.hidden = false;
-      bilder.forEach(function (bild, n) {
-        var video = bild.querySelector('video');
-        if (video && n !== i) video.pause();
-      });
-    }
-    function gehe(i) {
-      i = Math.max(0, Math.min(bilder.length - 1, i));
-      spur.scrollTo({ left: i * spur.clientWidth, behavior: sanft ? 'smooth' : 'auto' });
-      markiere(i);
-    }
-
-    reiter.forEach(function (r) { r.addEventListener('click', function () { gehe(Number(r.dataset.ziel)); }); });
-    zurueck.addEventListener('click', function () { gehe(aktuell - 1); });
-    weiter.addEventListener('click', function () { gehe(aktuell + 1); });
-    schau.querySelectorAll('.schau-naechster').forEach(function (k) {
-      k.hidden = false;
-      k.addEventListener('click', function () { gehe(Number(k.dataset.ziel)); });
-    });
-    spur.addEventListener('keydown', function (e) {
-      if (e.target !== spur) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); gehe(aktuell + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); gehe(aktuell - 1); }
-    });
-    // Wischen mit dem Finger: nach dem Loslassen die passende Aufnahme markieren
-    spur.addEventListener('scroll', function () {
-      clearTimeout(warten);
-      warten = setTimeout(function () { markiere(Math.round(spur.scrollLeft / spur.clientWidth)); }, 120);
-    });
-    window.addEventListener('resize', function () { spur.scrollLeft = aktuell * spur.clientWidth; });
-
-    schau.querySelector('.schau-reiter').hidden = false;
-    markiere(0);
-  })();
-
-  // ── Auswahlhilfe "Passt Ihr BMW?" ──
-  // Liest die vier Modell-Listen aus dem HTML. Wer dort ein Modell ergänzt,
-  // muss hier nichts ändern.
-  (function () {
-    var finder = document.getElementById('finder');
-    var reihenBox = document.getElementById('finderReihen');
-    var codesBox = document.getElementById('finderCodes');
-    var codesLeer = document.getElementById('finderCodesLeer');
-    var ergebnis = document.getElementById('finderErgebnis');
-    var reihenfolge = ['1er', '2er', '3er', '4er', '5er', '6er', '7er', 'X1', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7'];
-    var daten = {};
-
-    document.querySelectorAll('.motor').forEach(function (m) {
-      var info = { motor: m.dataset.motor, hubraum: m.dataset.hubraum, preis: m.dataset.preis };
-      m.querySelectorAll('dl > div').forEach(function (zeile) {
-        var reihe = zeile.querySelector('dt').textContent.trim();
-        zeile.querySelector('dd').textContent.split(',').forEach(function (code) {
-          code = code.trim();
-          if (!code) return;
-          daten[reihe] = daten[reihe] || {};
-          daten[reihe][code] = daten[reihe][code] || [];
-          daten[reihe][code].push(info);
-        });
-      });
-    });
-
-    function el(tag, text, klasse) {
-      var e = document.createElement(tag);
-      if (text) e.textContent = text;
-      if (klasse) e.className = klasse;
-      return e;
-    }
-    function chip(text, beiKlick) {
-      var b = el('button', text, 'chip');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () {
-        b.parentNode.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        beiKlick();
-      });
-      return b;
-    }
-    function leeren(box) { while (box.firstChild) box.removeChild(box.firstChild); }
-
-    function zeigeCodes(reihe) {
-      leeren(codesBox);
-      codesLeer.hidden = true;
-      Object.keys(daten[reihe]).sort().forEach(function (code) {
-        codesBox.appendChild(chip(code, function () { zeigeErgebnis(reihe, code); }));
-      });
-      leeren(ergebnis);
-      ergebnis.appendChild(el('p', 'Jetzt noch die Karosserie des ' + reihe + ' wählen.', 'finder-leer'));
-    }
-
-    function zeigeErgebnis(reihe, code) {
-      var gruppen = {};
-      daten[reihe][code].forEach(function (i) {
-        gruppen[i.hubraum] = gruppen[i.hubraum] || { motoren: [], preis: i.preis };
-        gruppen[i.hubraum].motoren.push(i.motor);
-      });
-      leeren(ergebnis);
-      ergebnis.appendChild(el('h3', 'BMW ' + reihe + ' ' + code));
-      var liste = el('dl');
-      Object.keys(gruppen).sort().forEach(function (hubraum) {
-        var zeile = el('div');
-        var dt = el('dt', hubraum + ' ');
-        dt.appendChild(el('span', '(Motor ' + gruppen[hubraum].motoren.join(' oder ') + ')'));
-        zeile.appendChild(dt);
-        zeile.appendChild(el('dd', 'ab ' + gruppen[hubraum].preis + '\u00a0€', 'breit'));
-        liste.appendChild(zeile);
-      });
-      ergebnis.appendChild(liste);
-      ergebnis.appendChild(el('p', 'Inklusive 19\u00a0% MwSt., für Fahrzeuge ohne xDrive. Welcher Motor verbaut ist, hängt von Modell und Baujahr ab. Das klären wir bei Ihrer Anfrage.', 'finder-hinweis'));
-      var a = el('a', 'Für den ' + code + ' per WhatsApp anfragen', 'knopf knopf-rot');
-      a.href = WHATSAPP + encodeURIComponent('Hallo, ich interessiere mich für einen Steuerkettenwechsel. Fahrzeug: BMW ' + reihe + ' ' + code + '.');
-      a.insertAdjacentHTML('afterbegin', CHAT_SYMBOL);
-      a.target = '_blank';
-      a.rel = 'noopener';
-      ergebnis.appendChild(a);
-    }
-
-    reihenfolge.forEach(function (reihe) {
-      if (!daten[reihe]) return;
-      reihenBox.appendChild(chip(reihe, function () { zeigeCodes(reihe); }));
-    });
-    finder.hidden = false;
-
-    // Modell-Listen: am Handy zugeklappt, auf größeren Bildschirmen immer offen
-    var breit = window.matchMedia('(min-width: 641px)');
-    var listen = document.querySelectorAll('details.motor');
-    function stelleListenEin() {
-      listen.forEach(function (d) {
-        d.open = breit.matches;
-        d.querySelector('summary').tabIndex = breit.matches ? -1 : 0;
-      });
-    }
-    listen.forEach(function (d) {
-      d.querySelector('summary').addEventListener('click', function (e) { if (breit.matches) e.preventDefault(); });
-    });
-    if (breit.addEventListener) breit.addEventListener('change', stelleListenEin); else breit.addListener(stelleListenEin);
-    stelleListenEin();
-    document.getElementById('modelle-einleitung').textContent =
-      'Wählen Sie Baureihe und Karosserie. Sie sehen sofort, welcher Motor infrage kommt und was der Wechsel kostet.';
-  })();
-
-  // ── Gebrauchtwagen aus der Datenbank laden ──
-  (function () {
-    var cfg = window.SZ_CONFIG || {};
-    var liste = document.getElementById('inserate');
-    var status = document.getElementById('inserateStatus');
-    function melde(text) { status.textContent = text; status.hidden = !text; }
-    function el(tag, text, klasse) {
-      var e = document.createElement(tag);
-      if (text) e.textContent = text;
-      if (klasse) e.className = klasse;
-      return e;
-    }
-    function sichererLink(wert) { return typeof wert === 'string' && /^https:\/\//.test(wert) ? wert : null; }
-    function zahl(n) { return Number(n).toLocaleString('de-DE'); }
-    if (!cfg.url || !cfg.key) { melde('Zurzeit ist kein Fahrzeug inseriert. Fragen Sie gern direkt bei uns nach.'); return; }
-
-    function hole(pfad) {
-      return fetch(cfg.url + '/rest/v1/' + pfad, { headers: { apikey: cfg.key } }).then(function (antwort) {
-        if (!antwort.ok) throw new Error('Status ' + antwort.status);
-        return antwort.json();
-      });
-    }
-    function karte(f) {
-      var k = el('article', null, 'inserat');
-      var bild = el('div', null, 'inserat-bild');
-      if (f.foto_pfad) {
-        var img = el('img');
-        img.src = cfg.url + '/storage/v1/object/public/fahrzeuge/' + encodeURIComponent(f.foto_pfad);
-        img.alt = f.titel;
-        img.loading = 'lazy';
-        bild.appendChild(img);
-      } else {
-        bild.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13v4a1 1 0 0 0 1 1h1m14 0h1a1 1 0 0 0 1-1v-4H3"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/><path d="M8.5 18h7"/></svg>';
-      }
-      k.appendChild(bild);
-      var daten = el('div', null, 'inserat-daten');
-      daten.appendChild(el('h3', f.titel));
-      if (f.modell) daten.appendChild(el('p', f.modell, 'inserat-modell'));
-      var zeilen = [];
-      if (f.erstzulassung) zeilen.push(['Erstzulassung', f.erstzulassung]);
-      if (f.kilometerstand != null) zeilen.push(['Kilometerstand', zahl(f.kilometerstand) + ' km']);
-      if (f.leistung_kw != null) zeilen.push(['Leistung', f.leistung_kw + ' kW (' + Math.round(f.leistung_kw * 1.35962) + ' PS)']);
-      if (f.kraftstoff) zeilen.push(['Kraftstoff', f.kraftstoff]);
-      if (f.getriebe) zeilen.push(['Getriebe', f.getriebe]);
-      if (zeilen.length) {
-        var dl = el('dl');
-        zeilen.forEach(function (z) {
-          var zeile = el('div');
-          zeile.appendChild(el('dt', z[0]));
-          zeile.appendChild(el('dd', z[1]));
-          dl.appendChild(zeile);
-        });
-        daten.appendChild(dl);
-      }
-      if (f.beschreibung) daten.appendChild(el('p', f.beschreibung, 'inserat-text'));
-      k.appendChild(daten);
-      var link = sichererLink(f.mobile_link);
-      if (f.preis != null || link) {
-        var fuss = el('div', null, 'inserat-fuss');
-        if (f.preis != null) fuss.appendChild(el('p', zahl(f.preis) + '\u00a0€', 'preis breit'));
-        if (link) {
-          var a = el('a', 'Inserat auf mobile.de');
-          a.href = link; a.target = '_blank'; a.rel = 'noopener';
-          fuss.appendChild(a);
-        }
-        k.appendChild(fuss);
-      }
-      return k;
-    }
-
-    hole('fahrzeuge?select=*&sichtbar=eq.true&order=erstellt_am.desc').then(function (fahrzeuge) {
-      if (!fahrzeuge.length) melde('Zurzeit ist kein Fahrzeug inseriert. Fragen Sie gern direkt bei uns nach.');
-      fahrzeuge.forEach(function (f) { liste.appendChild(karte(f)); });
-    }).catch(function () {
-      melde('Die Fahrzeuge konnten gerade nicht geladen werden. Bitte versuchen Sie es später noch einmal.');
-    });
-    hole('einstellungen?select=wert&schluessel=eq.mobile_haendler_link').then(function (zeilen) {
-      var link = zeilen.length ? sichererLink(zeilen[0].wert) : null;
-      if (!link) return;
-      document.getElementById('haendlerLink').href = link;
-      document.getElementById('alleInserate').hidden = false;
-    }).catch(function () {});
-  })();
-
-  // ── Anfrage: Felder zu einer WhatsApp-Nachricht zusammensetzen ──
-  document.getElementById('formular').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var wert = function (id) { return document.getElementById(id).value.trim(); };
-    var zeilen = [
-      'Hallo, ich habe eine Anfrage: ' + wert('f-thema'),
-      'Name: ' + wert('f-name'),
-      'Fahrzeug: ' + wert('f-auto')
-    ];
-    if (wert('f-km')) zeilen.push('Kilometerstand: ' + wert('f-km'));
-    if (wert('f-text')) zeilen.push('Anliegen: ' + wert('f-text'));
-    window.open(WHATSAPP + encodeURIComponent(zeilen.join('\n')), '_blank', 'noopener');
-  });
-
-  // ── Ankauf: Felder zu einer WhatsApp-Nachricht zusammensetzen ──
-  document.getElementById('ankaufFormular').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var wert = function (id) { return document.getElementById(id).value.trim(); };
-    var zeilen = [
-      'Hallo, ich möchte mein Fahrzeug verkaufen.',
-      'Fahrzeug: ' + wert('k-auto'),
-      'Erstzulassung: ' + wert('k-ez'),
-      'Kilometerstand: ' + wert('k-km')
-    ];
-    if (wert('k-zustand')) zeilen.push('Zustand: ' + wert('k-zustand'));
-    if (wert('k-preis')) zeilen.push('Preisvorstellung: ' + wert('k-preis'));
-    zeilen.push('Name: ' + wert('k-name'));
-    window.open(WHATSAPP + encodeURIComponent(zeilen.join('\n')), '_blank', 'noopener');
-  });
-
-  // ── Jahr in der Fußzeile aktuell halten ──
-  document.getElementById('jahr').textContent = new Date().getFullYear();
-</script>
+<script src="assets/seite.js"></script>
 
 </body>
 </html>

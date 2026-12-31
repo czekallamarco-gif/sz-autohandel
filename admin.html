@@ -72,6 +72,7 @@
     main { padding-block: clamp(1.5rem, 5vw, 3rem) 5rem; }
     .kasten { background: var(--weiss); border: 2px solid var(--schwarz); padding: clamp(1.2rem, 3.5vw, 2rem); }
     .kasten + .kasten, .kasten + .werkzeug, .werkzeug + .kasten, #liste + .kasten { margin-top: 1.5rem; }
+    #liste + .kasten { margin-top: 2.5rem; }
     .kasten > h1, .kasten > h2 { font-size: 1.45rem; margin-bottom: 1.25rem; }
     .kasten > h2 + p { margin: -0.6rem 0 1.25rem; color: var(--grau); }
 
@@ -124,6 +125,21 @@
     .marke.aus { color: var(--grau); border-color: var(--linie); }
     .zeile-knoepfe { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; max-width: 260px; }
     .zeile-frage { font-weight: 700; width: 100%; text-align: right; }
+    .kasten-leer { color: var(--grau); }
+    .anfrage { padding: 1.25rem 0; border-top: 2px solid var(--schwarz); }
+    .anfrage:first-child { border-top: 0; padding-top: 0; }
+    .anfrage:last-child { padding-bottom: 0; }
+    .anfrage-kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+    .anfrage h3 { font-size: 1.15rem; }
+    .anfrage-datum { color: var(--grau); font-size: 0.95rem; }
+    .anfrage dl { margin-top: 0.75rem; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.3rem 1rem; }
+    .anfrage dt { color: var(--grau); }
+    .anfrage dd { font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+    .anfrage dd a { color: inherit; text-underline-offset: 0.2em; }
+    .anfrage-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+    .anfrage-fotos a { display: block; aspect-ratio: 4 / 3; background: #E4E4E4; border: 2px solid var(--schwarz); overflow: hidden; }
+    .anfrage-fotos img { width: 100%; height: 100%; object-fit: cover; }
+    .anfrage-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1rem; }
     .leer { padding: 2rem 1.25rem; text-align: center; background: var(--weiss); border: 2px dashed var(--schwarz); }
     .leer p { color: var(--grau); margin-top: 0.4rem; }
 
@@ -133,6 +149,8 @@
       .zeile-bild { width: 96px; }
       .zeile-knoepfe { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
       .zeile-frage { text-align: left; }
+      .anfrage dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .anfrage dd { margin-bottom: 0.5rem; }
       .aktionen .knopf, .werkzeug .knopf { width: 100%; }
     }
   </style>
@@ -189,7 +207,7 @@
         </div>
         <div class="feld">
           <label for="f-ez">Erstzulassung <small>(optional)</small></label>
-          <input type="text" id="f-ez" maxlength="7" inputmode="numeric" placeholder="MM/JJJJ, z. B. 03/2016">
+          <input type="text" id="f-ez" data-ez maxlength="7" inputmode="numeric" autocomplete="off" placeholder="MM/JJJJ, z. B. 03/2016">
         </div>
         <div class="feld">
           <label for="f-km">Kilometerstand <small>(optional)</small></label>
@@ -248,6 +266,14 @@
 
     <div id="liste"></div>
 
+    <!-- Ankauf-Anfragen von der Website -->
+    <section class="kasten" id="anfragenKasten">
+      <h2>Ankauf-Anfragen</h2>
+      <p>Fahrzeuge, die Kunden über die Website zum Ankauf angeboten haben. Erledigte Anfragen bitte löschen.</p>
+      <div id="anfragen"></div>
+      <p class="meldung" id="anfragenMeldung" role="status" hidden></p>
+    </section>
+
     <!-- Einstellungen -->
     <form class="kasten" id="einstellungen">
       <h2>Link zur Händlerseite bei mobile.de</h2>
@@ -264,6 +290,7 @@
 </main>
 
 <script src="config.js"></script>
+<script src="assets/seite.js"></script>
 <script src="assets/supabase.js"></script>
 <script>
 (function () {
@@ -314,6 +341,7 @@
       verwaltung.hidden = false;
       $('abmelden').hidden = false;
       ladeFahrzeuge();
+      ladeAnfragen();
       ladeEinstellungen();
     });
   }
@@ -507,7 +535,7 @@
       sichtbar: $('f-sichtbar').checked
     };
     if (!daten.titel) { zeige(meldung, 'Bitte einen Namen für das Fahrzeug eintragen.', 'fehler'); $('f-titel').focus(); return; }
-    if (daten.erstzulassung && !/^(0[1-9]|1[0-2])\/(19|20)\d\d$/.test(daten.erstzulassung)) { zeige(meldung, 'Die Erstzulassung bitte als MM/JJJJ eintragen, zum Beispiel 03/2016.', 'fehler'); $('f-ez').focus(); return; }
+    if (daten.erstzulassung && !ezGueltig(daten.erstzulassung)) { zeige(meldung, 'Die Erstzulassung bitte als MM/JJJJ eintragen, zum Beispiel 03/2016.', 'fehler'); $('f-ez').focus(); return; }
     if ([daten.kilometerstand, daten.preis, daten.leistung_kw].some(function (n) { return n !== null && isNaN(n); })) { zeige(meldung, 'Kilometerstand, Preis und Leistung bitte als ganze Zahl ohne Punkt eintragen.', 'fehler'); return; }
     if (daten.mobile_link && !/^https:\/\//.test(daten.mobile_link)) { zeige(meldung, 'Der Link muss mit https:// beginnen.', 'fehler'); $('f-link').focus(); return; }
 
@@ -545,6 +573,84 @@
         : 'Speichern hat nicht geklappt. Bitte noch einmal versuchen.', 'fehler');
     }).then(function () { knopf.disabled = false; });
   });
+
+  // ── Ankauf-Anfragen ──
+  function ladeAnfragen() {
+    sb.from('ankauf_anfragen').select('*').order('erstellt_am', { ascending: false }).then(function (antwort) {
+      var box = $('anfragen');
+      while (box.firstChild) box.removeChild(box.firstChild);
+      if (antwort.error) { zeige($('anfragenMeldung'), 'Die Anfragen konnten nicht geladen werden. Bitte Seite neu laden.', 'fehler'); return; }
+      if (!antwort.data.length) { box.appendChild(el('p', 'Zurzeit liegt keine Anfrage vor.', 'kasten-leer')); return; }
+      antwort.data.forEach(function (a) { box.appendChild(anfrageKarte(a)); });
+    });
+  }
+  function anfrageKarte(a) {
+    var karte = el('article', null, 'anfrage');
+    var kopf = el('div', null, 'anfrage-kopf');
+    kopf.appendChild(el('h3', a.fahrzeug));
+    kopf.appendChild(el('span', 'Eingegangen am ' + new Date(a.erstellt_am).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' Uhr', 'anfrage-datum'));
+    karte.appendChild(kopf);
+
+    var dl = el('dl');
+    function zeile(titel, wert, link) {
+      if (wert == null || wert === '') return;
+      dl.appendChild(el('dt', titel));
+      var dd = el('dd');
+      if (link) { var l = el('a', String(wert)); l.href = link; dd.appendChild(l); } else dd.textContent = String(wert);
+      dl.appendChild(dd);
+    }
+    zeile('Erstzulassung', a.erstzulassung);
+    zeile('Kilometerstand', a.kilometerstand != null ? zahl(a.kilometerstand) + ' km' : null);
+    zeile('Preisvorstellung', a.preisvorstellung);
+    zeile('Zustand', a.zustand);
+    zeile('Name', a.name);
+    zeile('Telefon', a.telefon, 'tel:' + String(a.telefon).replace(/[^0-9+]/g, ''));
+    karte.appendChild(dl);
+
+    var pfade = [];
+    for (var i = 0; i < a.fotos; i++) pfade.push(a.id + '/' + i + '.jpg');
+    if (pfade.length) {
+      var fotos = el('div', null, 'anfrage-fotos');
+      karte.appendChild(fotos);
+      sb.storage.from('ankauf').createSignedUrls(pfade, 3600).then(function (antwort) {
+        (antwort.data || []).forEach(function (f, n) {
+          if (!f.signedUrl) return;
+          var link = el('a'); link.href = f.signedUrl; link.target = '_blank'; link.rel = 'noopener';
+          var img = el('img'); img.src = f.signedUrl; img.alt = 'Foto ' + (n + 1) + ' zu ' + a.fahrzeug; img.loading = 'lazy';
+          link.appendChild(img); fotos.appendChild(link);
+        });
+      });
+    }
+
+    var knoepfe = el('div', null, 'anfrage-knoepfe');
+    function normal() {
+      while (knoepfe.firstChild) knoepfe.removeChild(knoepfe.firstChild);
+      var l = el('button', 'Anfrage löschen', 'knopf knopf-klein'); l.type = 'button';
+      l.addEventListener('click', frage);
+      knoepfe.appendChild(l);
+    }
+    function frage() {
+      while (knoepfe.firstChild) knoepfe.removeChild(knoepfe.firstChild);
+      knoepfe.appendChild(el('strong', 'Anfrage und Fotos wirklich löschen?'));
+      var ja = el('button', 'Ja, löschen', 'knopf knopf-klein knopf-rot'); ja.type = 'button';
+      var nein = el('button', 'Behalten', 'knopf knopf-klein'); nein.type = 'button';
+      nein.addEventListener('click', normal);
+      ja.addEventListener('click', function () {
+        ja.disabled = true;
+        sb.from('ankauf_anfragen').delete().eq('id', a.id).then(function (antwort) {
+          if (antwort.error) { zeige($('anfragenMeldung'), 'Löschen hat nicht geklappt. Bitte noch einmal versuchen.', 'fehler'); normal(); return; }
+          if (pfade.length) sb.storage.from('ankauf').remove(pfade);
+          zeige($('anfragenMeldung'), 'Anfrage gelöscht.', 'erfolg');
+          ladeAnfragen();
+        });
+      });
+      knoepfe.appendChild(ja); knoepfe.appendChild(nein);
+      ja.focus();
+    }
+    normal();
+    karte.appendChild(knoepfe);
+    return karte;
+  }
 
   // ── Einstellungen ──
   function ladeEinstellungen() {
